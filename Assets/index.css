@@ -36,6 +36,7 @@ body{
 
 #white_dark_btn svg:last-child{
     display: none;
+    padding-left: 7px;
 }
 
 .darkmode #white_dark_btn svg:first-child{
