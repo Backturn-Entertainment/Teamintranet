@@ -1,0 +1,47 @@
+:root{
+    --base-color:white;
+    --base-variant:#e8e9ed;
+    --text-color:#111528;
+    --secondary-text:#232738;
+    --primary-color:#3a435d;
+}
+
+.darkmode{
+    --base-color:#070b1d;
+    --base-variant:#101425;
+    --text-color:#ffffff;
+    --secondary-text:#a4a5b8;
+    --primary-color:#3a435d;
+}
+
+body{
+    background-color: var(--base-color);
+    color: var(--text-color);
+}
+
+/* Button-positioning*/
+#white_dark_btn{
+    position: fixed;
+    margin-left: 95%;
+    border-radius: 50%;
+    width:50px;
+    height:50px;
+    background-color:var(--base-variant);
+}
+
+/* one button at a time visible*/
+#white_dark_btn svg{
+    fill: var(--primary-color);
+}
+
+#white_dark_btn svg:last-child{
+    display: none;
+}
+
+.darkmode #white_dark_btn svg:first-child{
+    display: none;
+}
+
+.darkmode #white_dark_btn svg:last-child{
+    display: block;
+}
