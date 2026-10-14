@@ -1,3 +1,4 @@
+// Darkmode-Switch
 let darkmode = localStorage.getItem("darkmode")
 const themeSwitch = document.getElementById("white_dark_btn")
 
@@ -19,3 +20,11 @@ themeSwitch?.addEventListener("click", () => {
     darkmode = localStorage.getItem("darkmode")
     darkmode !== "active" ? enableDarkmode() : disableDarkmode()
 })
+
+// Cookies
+
+    //Set Cookie
+function getCookie(cname, cvalue, exdate){      // c = Cookie ; ex = expiration
+    document.cookie = window.prompt = "Please enter your name (We are using Cookies): "
+    
+}
