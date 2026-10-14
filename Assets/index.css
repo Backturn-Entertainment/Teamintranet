@@ -21,11 +21,16 @@ body{
 
 /* Button-positioning*/
 #white_dark_btn{
-    position: fixed;
+    position: absolute;
+
+    margin-top: 25px;
     margin-left: 95%;
+
     border-radius: 50%;
+
     width:50px;
     height:50px;
+
     background-color:var(--base-variant);
 }
 
@@ -36,6 +41,7 @@ body{
 
 #white_dark_btn svg:last-child{
     display: none;
+    
     padding-left: 7px;
 }
 
@@ -90,6 +96,40 @@ body{
     position: absolute;
     top: 0px;
     left: 300px;
+}
+
+#neuigkeiten{
+    border-color: var(--text-color);
+    border-width: 2px;
+    border: solid;
+    border-radius: 20px;
+
+    float: left;
+
+    margin-top: 20px;
+    margin-right: 20px;
+
+    height: 200px;
+    width: 200px;
+
+    text-align: center;
+}
+
+#general-information{
+    border-color: var(--text-color);
+    border-width: 2px;
+    border: solid;
+    border-radius: 20px;
+
+    float: left;
+
+    margin-top: 20px;
+    margin-right: 20px;
+
+    height: 200px;
+    width: 200px;
+
+    text-align: center;
 }
 
 /* Navigator*/
