@@ -22,9 +22,7 @@ themeSwitch?.addEventListener("click", () => {
 })
 
 // Cookies
-
-    //Set Cookie
-function getCookie(cname, cvalue, exdate){      // c = Cookie ; ex = expiration
+function Cookie(cname, cvalue, exdate){      // c = Cookie ; ex = expiration
     document.cookie = window.prompt = "Please enter your name (We are using Cookies): "
     
 }
