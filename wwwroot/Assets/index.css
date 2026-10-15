@@ -32,6 +32,8 @@ body{
     height:50px;
 
     background-color:var(--base-variant);
+
+    cursor: pointer;
 }
 
 /* one button at a time visible*/
