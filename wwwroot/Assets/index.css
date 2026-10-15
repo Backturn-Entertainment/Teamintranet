@@ -150,3 +150,9 @@ body{
 
     float: left;
 }
+
+/*About us*/
+#about-us-header{
+    margin-left: 5%;
+    margin-top: 12.5px;
+}
