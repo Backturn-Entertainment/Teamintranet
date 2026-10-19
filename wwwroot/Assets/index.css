@@ -19,11 +19,15 @@ body{
     color: var(--text-color);
 }
 
+header{
+    background-color: #b5e51d;
+}
+
 /* Button-positioning*/
 #white_dark_btn{
     position: absolute;
 
-    margin-top: 25px;
+    margin-top: 27.5px;
     margin-left: 95%;
 
     border-radius: 50%;
@@ -62,7 +66,9 @@ body{
     height: 100px;
     width: 100px;
 
+    margin-left: 5px;
     margin-right: 10px;
+    margin-top: 5px;
 
     border-radius: 20px;
 }
