@@ -82,21 +82,12 @@ header{
 
 #introduction-header{
     font-family: sans-serif;
-}
 
-/*Information segments*/
-#dashboard{
-    width: 80%;
-    height: 750px;
-
-    margin-left: 300px;
-    margin-top: -14px;
+    margin-left: 30%;
 }
 
 #blank-box-style2{
     background-color: var(--text-color);
-
-    margin-top: 125px;
 
     height: 96%;
     width: 2px;
@@ -107,25 +98,8 @@ header{
 }
 
 #neuigkeiten{
-    border-color: var(--text-color);
-    border-width: 2px;
-    border: solid;
-    border-radius: 20px;
-
-    float: left;
-
-    margin-top: 20px;
-    margin-right: 20px;
-
-    height: 200px;
-    width: 200px;
-
-    text-align: center;
-}
-
-#neuigkeiten:hover{
-    color: var(--secondary-text);
-    border-color: var(--secondary-text);
+    margin-top: -55px;
+    margin-left: 20%;
 }
 
 #general-information{
