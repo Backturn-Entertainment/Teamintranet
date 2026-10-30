@@ -28,7 +28,8 @@ header{
     position: absolute;
 
     margin-top: 27.5px;
-    margin-left: 95%;
+    margin-left: 90%;
+    margin-right: 10%;
 
     border-radius: 50%;
 
@@ -83,7 +84,8 @@ header{
 #introduction-header{
     font-family: sans-serif;
 
-    margin-left: 30%;
+    margin-left: 20%;
+    margin-right: 10%;
 }
 
 #blank-box-style2{
@@ -94,11 +96,13 @@ header{
 
     position: absolute;
     top: 0px;
-    left: 300px;
+
+    margin-left: 15%;
+    margin-right: 10%;
 }
 
-#neuigkeiten{
-    margin-top: -55px;
+.information-segment{
+    margin-top: -50px;
     margin-left: 20%;
 }
 
