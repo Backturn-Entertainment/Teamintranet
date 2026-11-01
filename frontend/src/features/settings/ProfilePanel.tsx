@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
-import { Camera, Mail, UserRound } from "lucide-react";
+import { Camera } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 import { endpoints } from "../../lib/endpoints";
@@ -85,28 +85,22 @@ export function ProfilePanel() {
 
         <form className="profile-form" onSubmit={save}>
           <FormField label="Anzeigename" htmlFor="profile-display">
-            <span className="input-with-icon">
-              <UserRound size={16} />
-              <input
-                id="profile-display"
-                value={displayName}
-                onChange={(event) => setDisplayName(event.target.value)}
-                maxLength={60}
-                required
-              />
-            </span>
+            <input
+              id="profile-display"
+              value={displayName}
+              onChange={(event) => setDisplayName(event.target.value)}
+              maxLength={60}
+              required
+            />
           </FormField>
           <FormField label="E-Mail-Adresse" htmlFor="profile-email">
-            <span className="input-with-icon">
-              <Mail size={16} />
-              <input
-                id="profile-email"
-                type="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                required
-              />
-            </span>
+            <input
+              id="profile-email"
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              required
+            />
           </FormField>
           <div className="account-facts">
             <div><span>Benutzername</span><strong>@{user.username}</strong></div>

@@ -16,7 +16,7 @@ import { ProjectList } from "../components/dashboard/ProjectList";
 import { ActivityFeed } from "../components/dashboard/ActivityFeed";
 import { NewsCard } from "../components/news/NewsCard";
 import { EmptyState } from "../components/ui/EmptyState";
-import { LoadingView } from "../components/ui/Spinner";
+import { DashboardSkeleton } from "../components/ui/Skeleton";
 
 /** Startseite mit Kennzahlen, News, Teamstatus und Schnellnavigation. */
 export function DashboardPage() {
@@ -58,7 +58,7 @@ export function DashboardPage() {
         }
       />
 
-      {loading && <LoadingView label="Dashboard wird zusammengestellt…" />}
+      {loading && <DashboardSkeleton />}
 
       {!loading && error && (
         <section className="panel error-panel">

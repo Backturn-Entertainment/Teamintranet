@@ -1,4 +1,4 @@
-// Package storage kÃ¼mmert sich um Profilbilder, HintergrÃ¼nde und Cloud-Dateien.
+// Package storage kümmert sich um Profilbilder, Hintergründe und Cloud-Dateien.
 package storage
 
 import (
@@ -12,7 +12,7 @@ import (
 	"teamintranet/backend/internal/httpx"
 )
 
-// Service kennt die Ablageorte fÃ¼r Uploads und Cloud-Dateien.
+// Service kennt die Ablageorte für Uploads und Cloud-Dateien.
 type Service struct {
 	UploadsDir string
 	CloudDir   string
@@ -31,7 +31,7 @@ var imageExtensions = map[string]string{
 }
 
 // SaveImage validiert den echten Dateiinhalt und speichert das Bild unter
-// einem zufÃ¤lligen Dateinamen. Der RÃ¼ckgabewert ist die Ã¶ffentliche URL.
+// einem zufälligen Dateinamen. Der Rückgabewert ist die öffentliche URL.
 func (s *Service) SaveImage(w http.ResponseWriter, r *http.Request, field, subdir string, maxBytes int64) (string, error) {
 	r.Body = http.MaxBytesReader(w, r.Body, maxBytes+(1<<20))
 	if err := r.ParseMultipartForm(8 << 20); err != nil {
@@ -40,11 +40,11 @@ func (s *Service) SaveImage(w http.ResponseWriter, r *http.Request, field, subdi
 	defer r.MultipartForm.RemoveAll()
 	file, header, err := r.FormFile(field)
 	if err != nil {
-		return "", newUserError("Keine Datei ausgewÃ¤hlt")
+		return "", newUserError("Keine Datei ausgewählt")
 	}
 	defer file.Close()
 	if header.Size > maxBytes {
-		return "", newUserError("Die Datei ist zu groÃŸ")
+		return "", newUserError("Die Datei ist zu groß")
 	}
 
 	headerBytes := make([]byte, 512)
@@ -83,7 +83,7 @@ func (s *Service) SaveImage(w http.ResponseWriter, r *http.Request, field, subdi
 	return "/uploads/" + subdir + "/" + storedName, nil
 }
 
-// RemoveUpload lÃ¶scht eine zuvor gespeicherte Datei, ohne aus dem Upload-Ordner auszubrechen.
+// RemoveUpload löscht eine zuvor gespeicherte Datei, ohne aus dem Upload-Ordner auszubrechen.
 func (s *Service) RemoveUpload(urlPath string) {
 	if !strings.HasPrefix(urlPath, "/uploads/") {
 		return

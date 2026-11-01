@@ -4,24 +4,16 @@ import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowRight,
-  Check,
   Eye,
   EyeOff,
   KeyRound,
   ShieldCheck,
-  Sparkles,
-  UserRound
+  Sparkles
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { errorMessage } from "../lib/api";
 
-const features = [
-  "Alle Neuigkeiten und Projekte an einem Ort",
-  "Moderation, Rollen und Teamorganisation",
-  "Team-Cloud, Urlaub und Discord verbunden"
-];
-
-/** Anmeldung mit optionalem zweiten Faktor. */
+/** Ruhige, zentrierte Anmeldung im Stil der Novro/Umbrel-Referenz. */
 export function LoginPage() {
   const { user, loading, login, verifyTwoFactor } = useAuth();
   const navigate = useNavigate();
@@ -68,46 +60,28 @@ export function LoginPage() {
   };
 
   return (
-    <div className="login-page">
-      <div className="login-orb orb-one" />
-      <div className="login-orb orb-two" />
-      <div className="login-grid" />
+    <div className="auth-page">
+      <div className="auth-orb auth-orb-one" />
+      <div className="auth-orb auth-orb-two" />
+      <main className="auth-shell">
+        <header className="auth-brand">
+          <img src="/logo-wordmark-transparent.png" alt="BACKTURN Entertainment" />
+          <span className="auth-brand-badge">
+            <Sparkles size={12} /> Team Intranet
+          </span>
+        </header>
 
-      <section className="login-brand">
-        <img src="/logo-wordmark-transparent.png" alt="BACKTURN Entertainment" className="login-logo" />
-        <span className="login-badge">
-          <Sparkles size={13} /> Team Intranet
-        </span>
-        <h1>Wo das Team<br />zusammenläuft.</h1>
-        <p className="login-lead">
-          Neuigkeiten, Moderation, Projekte und alle internen Werkzeuge – gebündelt in
-          einem modernen Dashboard.
-        </p>
-        <ul className="login-features">
-          {features.map((feature) => (
-            <li key={feature}>
-              <span><Check size={14} /></span>
-              {feature}
-            </li>
-          ))}
-        </ul>
-        <p className="login-footnote">
-          Interner Zugang · Nur für Teammitglieder von BACKTURN Entertainment
-        </p>
-      </section>
-
-      <section className="login-card-wrap">
-        <div className="login-card">
+        <section className="auth-card">
           {challenge ? (
             <>
-              <span className="login-card-icon"><ShieldCheck size={24} /></span>
-              <h2>Zwei-Faktor-Code</h2>
-              <p className="login-card-text">
-                Öffne deine Authenticator-App und gib den aktuellen sechsstelligen Code ein.
-              </p>
-              <form onSubmit={submitCode} className="login-form">
-                <label className="form-field" htmlFor="totp">
-                  <span className="form-label">Bestätigungscode</span>
+              <div className="auth-heading">
+                <span className="auth-icon"><ShieldCheck size={21} /></span>
+                <h1>Zwei-Faktor-Code</h1>
+                <p>Öffne deine Authenticator-App und bestätige den aktuellen Code.</p>
+              </div>
+              <form onSubmit={submitCode} className="auth-form">
+                <label className="auth-field" htmlFor="totp">
+                  <span>Bestätigungscode</span>
                   <input
                     id="totp"
                     className="otp-input"
@@ -121,13 +95,13 @@ export function LoginPage() {
                     required
                   />
                 </label>
-                {error && <p className="form-alert" role="alert">{error}</p>}
-                <button type="submit" className="btn btn-primary btn-lg" disabled={submitting || code.length !== 6}>
-                  {submitting ? "Wird geprüft…" : "Anmelden"} <ArrowRight size={17} />
+                {error && <p className="auth-alert" role="alert">{error}</p>}
+                <button type="submit" className="btn auth-submit" disabled={submitting || code.length !== 6}>
+                  {submitting ? <span className="btn-wait"><span className="spinner spinner-sm" /> Wird geprüft</span> : <>Anmelden <ArrowRight size={17} /></>}
                 </button>
                 <button
                   type="button"
-                  className="text-button login-back"
+                  className="auth-back"
                   onClick={() => {
                     setChallenge(null);
                     setCode("");
@@ -140,29 +114,27 @@ export function LoginPage() {
             </>
           ) : (
             <>
-              <span className="login-card-icon"><KeyRound size={24} /></span>
-              <h2>Willkommen zurück</h2>
-              <p className="login-card-text">Melde dich mit deinem Intranet-Account an.</p>
-              <form onSubmit={submitPassword} className="login-form">
-                <label className="form-field" htmlFor="username">
-                  <span className="form-label">Benutzername</span>
-                  <span className="input-with-icon">
-                    <UserRound size={17} />
-                    <input
-                      id="username"
-                      value={username}
-                      onChange={(event) => setUsername(event.target.value)}
-                      placeholder="dein.name"
-                      autoComplete="username"
-                      autoFocus
-                      required
-                    />
-                  </span>
+              <div className="auth-heading">
+                <span className="auth-icon"><KeyRound size={21} /></span>
+                <h1>Willkommen zurück</h1>
+                <p>Melde dich mit deinem Intranet-Account an.</p>
+              </div>
+              <form onSubmit={submitPassword} className="auth-form">
+                <label className="auth-field" htmlFor="username">
+                  <span>Benutzername</span>
+                  <input
+                    id="username"
+                    value={username}
+                    onChange={(event) => setUsername(event.target.value)}
+                    placeholder="dein.name"
+                    autoComplete="username"
+                    autoFocus
+                    required
+                  />
                 </label>
-                <label className="form-field" htmlFor="password">
-                  <span className="form-label">Passwort</span>
-                  <span className="input-with-icon">
-                    <KeyRound size={17} />
+                <label className="auth-field" htmlFor="password">
+                  <span>Passwort</span>
+                  <span className="auth-password">
                     <input
                       id="password"
                       type={showPassword ? "text" : "password"}
@@ -174,7 +146,7 @@ export function LoginPage() {
                     />
                     <button
                       type="button"
-                      className="input-action"
+                      className="auth-eye"
                       onClick={() => setShowPassword((current) => !current)}
                       aria-label={showPassword ? "Passwort verbergen" : "Passwort anzeigen"}
                     >
@@ -182,19 +154,21 @@ export function LoginPage() {
                     </button>
                   </span>
                 </label>
-                {error && <p className="form-alert" role="alert">{error}</p>}
-                <button type="submit" className="btn btn-primary btn-lg" disabled={submitting}>
-                  {submitting ? "Anmeldung läuft…" : "Anmelden"} <ArrowRight size={17} />
+                {error && <p className="auth-alert" role="alert">{error}</p>}
+                <button type="submit" className="btn auth-submit" disabled={submitting}>
+                  {submitting ? <span className="btn-wait"><span className="spinner spinner-sm" /> Anmeldung läuft</span> : <>Anmelden <ArrowRight size={17} /></>}
                 </button>
               </form>
-              <p className="login-help">
-                Passwort vergessen? Wende dich an die Administration.
-              </p>
+              <p className="auth-help">Passwort vergessen? Wende dich an die Administration.</p>
             </>
           )}
-        </div>
-        <p className="login-legal">© {new Date().getFullYear()} BACKTURN Entertainment · Interner Zugang</p>
-      </section>
+        </section>
+
+        <footer className="auth-footer">
+          <span><ShieldCheck size={13} /> Sicherer Teamzugang</span>
+          <p>© {new Date().getFullYear()} BACKTURN Entertainment</p>
+        </footer>
+      </main>
     </div>
   );
 }

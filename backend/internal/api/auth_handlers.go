@@ -14,12 +14,12 @@ import (
 	"teamintranet/backend/internal/model"
 )
 
-// handleHealth dient als einfacher Lifecycle-Check fÃ¼r Deployments.
+// handleHealth dient als einfacher Lifecycle-Check für Deployments.
 func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
 	httpx.WriteJSON(w, http.StatusOK, map[string]string{"status": "ok", "name": s.Cfg.AppName})
 }
 
-// handleLogin prÃ¼ft Zugangsdaten, Bans und startet ggf. die 2FA-Challenge.
+// handleLogin prüft Zugangsdaten, Bans und startet ggf. die 2FA-Challenge.
 func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 	var request struct {
 		Username string `json:"username"`
@@ -37,7 +37,7 @@ func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 
 	rateKey := "login|" + httpx.ClientIP(r, s.Cfg.TrustProxy) + "|" + strings.ToLower(request.Username)
 	if !s.Limiter.Allow(rateKey, 10, 15*time.Minute) {
-		httpx.WriteError(w, http.StatusTooManyRequests, "Zu viele Anmeldeversuche. Bitte versuche es spÃ¤ter erneut.")
+		httpx.WriteError(w, http.StatusTooManyRequests, "Zu viele Anmeldeversuche. Bitte versuche es später erneut.")
 		return
 	}
 
@@ -88,7 +88,7 @@ func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 	httpx.WriteJSON(w, http.StatusOK, s.meResponse(user))
 }
 
-// startTwoFactorChallenge erzeugt ein kurzlebiges Token fÃ¼r den zweiten Schritt.
+// startTwoFactorChallenge erzeugt ein kurzlebiges Token für den zweiten Schritt.
 func (s *Server) startTwoFactorChallenge(w http.ResponseWriter, user *model.User) {
 	challenge, err := httpx.RandomToken(32)
 	if err != nil {
@@ -107,7 +107,7 @@ func (s *Server) startTwoFactorChallenge(w http.ResponseWriter, user *model.User
 	httpx.WriteJSON(w, http.StatusOK, map[string]any{"twoFactorRequired": true, "challenge": challenge})
 }
 
-// handleTwoFactor schlieÃŸt den Login mit einem TOTP-Code ab.
+// handleTwoFactor schließt den Login mit einem TOTP-Code ab.
 func (s *Server) handleTwoFactor(w http.ResponseWriter, r *http.Request) {
 	var request struct {
 		Challenge string `json:"challenge"`
@@ -140,12 +140,12 @@ func (s *Server) handleTwoFactor(w http.ResponseWriter, r *http.Request) {
 	}
 	userKey := "2fa-user|" + httpx.ClientIP(r, s.Cfg.TrustProxy) + "|" + strconv.FormatInt(userID, 10)
 	if !s.Limiter.Allow(userKey, 12, 10*time.Minute) {
-		httpx.WriteError(w, http.StatusTooManyRequests, "Zu viele 2FA-Versuche. Bitte spÃ¤ter erneut versuchen.")
+		httpx.WriteError(w, http.StatusTooManyRequests, "Zu viele 2FA-Versuche. Bitte später erneut versuchen.")
 		return
 	}
 	user, err := database.GetUserByID(s.DB, userID)
 	if err != nil || !user.IsActive {
-		httpx.WriteError(w, http.StatusForbidden, "Anmeldung nicht mÃ¶glich")
+		httpx.WriteError(w, http.StatusForbidden, "Anmeldung nicht möglich")
 		return
 	}
 	user = s.refreshBan(user)
@@ -154,7 +154,7 @@ func (s *Server) handleTwoFactor(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if !auth.ValidTOTP(user.TotpSecret, request.Code) {
-		httpx.WriteError(w, http.StatusUnauthorized, "Der Code ist ungÃ¼ltig")
+		httpx.WriteError(w, http.StatusUnauthorized, "Der Code ist ungültig")
 		return
 	}
 
@@ -169,13 +169,13 @@ func (s *Server) handleTwoFactor(w http.ResponseWriter, r *http.Request) {
 	httpx.WriteJSON(w, http.StatusOK, s.meResponse(user))
 }
 
-// handleLogout lÃ¶scht Session und Cookie.
+// handleLogout löscht Session und Cookie.
 func (s *Server) handleLogout(w http.ResponseWriter, r *http.Request) {
 	s.Auth.ClearSession(w, r)
 	httpx.WriteJSON(w, http.StatusOK, map[string]bool{"ok": true})
 }
 
-// handleMe liefert die Session ohne Redirect â€“ ideal fÃ¼r den App-Start.
+// handleMe liefert die Session ohne Redirect – ideal für den App-Start.
 func (s *Server) handleMe(w http.ResponseWriter, r *http.Request) {
 	user, err := s.Auth.CurrentUser(r)
 	if err != nil {
@@ -207,7 +207,7 @@ func (s *Server) handleTwoFactorSetup(w http.ResponseWriter, r *http.Request, us
 	httpx.WriteJSON(w, http.StatusOK, map[string]string{"secret": secret, "otpauthUrl": otpauthURL})
 }
 
-// handleTwoFactorEnable bestÃ¤tigt den ersten Code und aktiviert 2FA dauerhaft.
+// handleTwoFactorEnable bestätigt den ersten Code und aktiviert 2FA dauerhaft.
 func (s *Server) handleTwoFactorEnable(w http.ResponseWriter, r *http.Request, user *model.User) {
 	var request struct {
 		Code string `json:"code"`
@@ -222,7 +222,7 @@ func (s *Server) handleTwoFactorEnable(w http.ResponseWriter, r *http.Request, u
 		return
 	}
 	if !auth.ValidTOTP(fresh.TotpSecret, request.Code) {
-		httpx.WriteError(w, http.StatusBadRequest, "Der Code ist ungÃ¼ltig")
+		httpx.WriteError(w, http.StatusBadRequest, "Der Code ist ungültig")
 		return
 	}
 	if _, err := s.DB.Exec(`UPDATE users SET totp_enabled = 1 WHERE id = ?`, user.ID); err != nil {
@@ -234,7 +234,7 @@ func (s *Server) handleTwoFactorEnable(w http.ResponseWriter, r *http.Request, u
 	httpx.WriteJSON(w, http.StatusOK, s.meResponse(updated))
 }
 
-// handleTwoFactorDisable verlangt Passwort und gÃ¼ltigen Code.
+// handleTwoFactorDisable verlangt Passwort und gültigen Code.
 func (s *Server) handleTwoFactorDisable(w http.ResponseWriter, r *http.Request, user *model.User) {
 	var request struct {
 		Password string `json:"password"`
@@ -254,7 +254,7 @@ func (s *Server) handleTwoFactorDisable(w http.ResponseWriter, r *http.Request, 
 		return
 	}
 	if fresh.TotpEnabled && !auth.ValidTOTP(fresh.TotpSecret, request.Code) {
-		httpx.WriteError(w, http.StatusBadRequest, "Der 2FA-Code ist ungÃ¼ltig")
+		httpx.WriteError(w, http.StatusBadRequest, "Der 2FA-Code ist ungültig")
 		return
 	}
 	if _, err := s.DB.Exec(`UPDATE users SET totp_secret = '', totp_enabled = 0 WHERE id = ?`, user.ID); err != nil {

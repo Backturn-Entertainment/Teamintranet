@@ -88,12 +88,12 @@ func (s *Server) handleUploadCloud(w http.ResponseWriter, r *http.Request, user 
 	defer r.MultipartForm.RemoveAll()
 	file, header, err := r.FormFile("file")
 	if err != nil {
-		httpx.WriteError(w, http.StatusBadRequest, "Keine Datei ausgewÃ¤hlt")
+		httpx.WriteError(w, http.StatusBadRequest, "Keine Datei ausgewählt")
 		return
 	}
 	defer file.Close()
 	if header.Size > maxSize {
-		httpx.WriteError(w, http.StatusBadRequest, "Die Datei ist zu groÃŸ (maximal 50 MB)")
+		httpx.WriteError(w, http.StatusBadRequest, "Die Datei ist zu groß (maximal 50 MB)")
 		return
 	}
 	visibility := strings.TrimSpace(r.FormValue("visibility"))
@@ -101,7 +101,7 @@ func (s *Server) handleUploadCloud(w http.ResponseWriter, r *http.Request, user 
 		visibility = "team"
 	}
 	if visibility != "team" && visibility != "private" {
-		httpx.WriteError(w, http.StatusBadRequest, "UngÃ¼ltige Sichtbarkeit")
+		httpx.WriteError(w, http.StatusBadRequest, "Ungültige Sichtbarkeit")
 		return
 	}
 	folder, err := httpx.ClampText(r.FormValue("folder"), 48)
@@ -161,7 +161,7 @@ func (s *Server) handleUploadCloud(w http.ResponseWriter, r *http.Request, user 
 	httpx.WriteJSON(w, http.StatusCreated, created)
 }
 
-// handleDownloadCloud prÃ¼ft Zugriff und streamt die Datei.
+// handleDownloadCloud prüft Zugriff und streamt die Datei.
 func (s *Server) handleDownloadCloud(w http.ResponseWriter, r *http.Request, user *model.User) {
 	id, err := httpx.PathID(r)
 	if err != nil {
@@ -174,7 +174,7 @@ func (s *Server) handleDownloadCloud(w http.ResponseWriter, r *http.Request, use
 		return
 	}
 	if file.Visibility != "team" && file.OwnerID != user.ID && !isAdministrator(user) {
-		httpx.WriteError(w, http.StatusForbidden, "Keine Berechtigung fÃ¼r diese Datei")
+		httpx.WriteError(w, http.StatusForbidden, "Keine Berechtigung für diese Datei")
 		return
 	}
 	var storedName string
@@ -184,7 +184,7 @@ func (s *Server) handleDownloadCloud(w http.ResponseWriter, r *http.Request, use
 	}
 	fileHandle, err := os.Open(s.Storage.CloudPath(storedName))
 	if err != nil {
-		httpx.WriteError(w, http.StatusNotFound, "Datei ist nicht mehr verfÃ¼gbar")
+		httpx.WriteError(w, http.StatusNotFound, "Datei ist nicht mehr verfügbar")
 		return
 	}
 	defer fileHandle.Close()
@@ -200,7 +200,7 @@ func (s *Server) handleDownloadCloud(w http.ResponseWriter, r *http.Request, use
 	http.ServeContent(w, r, file.Name, info.ModTime(), fileHandle)
 }
 
-// handleDeleteCloud lÃ¶scht eigene Dateien; Administratoren dÃ¼rfen alle lÃ¶schen.
+// handleDeleteCloud löscht eigene Dateien; Administratoren dürfen alle löschen.
 func (s *Server) handleDeleteCloud(w http.ResponseWriter, r *http.Request, user *model.User) {
 	id, err := httpx.PathID(r)
 	if err != nil {
@@ -213,16 +213,16 @@ func (s *Server) handleDeleteCloud(w http.ResponseWriter, r *http.Request, user 
 		return
 	}
 	if file.OwnerID != user.ID && !isAdministrator(user) {
-		httpx.WriteError(w, http.StatusForbidden, "Keine Berechtigung fÃ¼r diese Datei")
+		httpx.WriteError(w, http.StatusForbidden, "Keine Berechtigung für diese Datei")
 		return
 	}
 	var storedName string
 	s.DB.QueryRow(`SELECT stored_name FROM cloud_files WHERE id = ?`, id).Scan(&storedName)
 	if _, err := s.DB.Exec(`DELETE FROM cloud_files WHERE id = ?`, id); err != nil {
-		httpx.WriteError(w, http.StatusInternalServerError, "Datei konnte nicht gelÃ¶scht werden")
+		httpx.WriteError(w, http.StatusInternalServerError, "Datei konnte nicht gelöscht werden")
 		return
 	}
 	os.Remove(s.Storage.CloudPath(storedName))
-	s.audit(user.ID, "cloud.delete", "cloud_file", fmt.Sprint(id), "Datei gelÃ¶scht: "+file.Name)
+	s.audit(user.ID, "cloud.delete", "cloud_file", fmt.Sprint(id), "Datei gelöscht: "+file.Name)
 	httpx.WriteJSON(w, http.StatusOK, map[string]bool{"ok": true})
 }
