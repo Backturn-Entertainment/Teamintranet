@@ -15,7 +15,7 @@ export function Navigator() {
       {items.map((item, index) => {
         const Icon = item.icon;
         return (
-          <Link key={item.to} to={item.to} className={`navigator-card navigator-${index % 4}`}>
+          <Link key={item.to} to={item.to} className={`navigator-card navigator-${index % 4}`} viewTransition>
             <span className="navigator-icon"><Icon size={20} /></span>
             <span className="navigator-text">
               <strong>{item.label}</strong>

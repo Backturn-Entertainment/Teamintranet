@@ -25,7 +25,7 @@ export function Sidebar({ open, onClose, onLogout }: SidebarProps) {
       <div className={`sidebar-overlay ${open ? "is-visible" : ""}`} onClick={onClose} />
       <aside className={`sidebar ${open ? "is-open" : ""}`}>
         <div className="sidebar-brand">
-          <NavLink to="/" className="brand-link" onClick={onClose}>
+          <NavLink to="/" className="brand-link" onClick={onClose} viewTransition>
             <img src="/logo-wordmark-transparent.png" alt="BACKTURN Entertainment" />
             <span className="brand-badge">
               <Sparkles size={12} /> Intranet
@@ -49,6 +49,7 @@ export function Sidebar({ open, onClose, onLogout }: SidebarProps) {
                     end={item.to === "/"}
                     className={({ isActive }) => `nav-item ${isActive ? "is-active" : ""}`}
                     onClick={onClose}
+                    viewTransition
                   >
                     <span className="nav-icon"><Icon size={18} /></span>
                     <span>{item.label}</span>

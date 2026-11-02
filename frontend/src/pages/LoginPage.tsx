@@ -8,7 +8,9 @@ import {
   EyeOff,
   KeyRound,
   ShieldCheck,
-  Sparkles
+  Sparkles,
+  X,
+  XCircle
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { errorMessage } from "../lib/api";
@@ -84,18 +86,21 @@ export function LoginPage() {
                   <span>Bestätigungscode</span>
                   <input
                     id="totp"
-                    className="otp-input"
+                    className={`otp-input${error ? " has-error" : ""}`}
                     inputMode="numeric"
                     autoComplete="one-time-code"
                     maxLength={6}
                     value={code}
-                    onChange={(event) => setCode(event.target.value.replace(/\D/g, ""))}
+                    onChange={(event) => {
+                      setCode(event.target.value.replace(/\D/g, ""));
+                      if (error) setError("");
+                    }}
                     placeholder="••••••"
                     autoFocus
                     required
                   />
                 </label>
-                {error && <p className="auth-alert" role="alert">{error}</p>}
+                {error && <AuthNotification message={error} onClose={() => setError("")} />}
                 <button type="submit" className="btn auth-submit" disabled={submitting || code.length !== 6}>
                   {submitting ? <span className="btn-wait"><span className="spinner spinner-sm" /> Wird geprüft</span> : <>Anmelden <ArrowRight size={17} /></>}
                 </button>
@@ -124,8 +129,13 @@ export function LoginPage() {
                   <span>Benutzername</span>
                   <input
                     id="username"
+                    className={error ? "has-error" : undefined}
+                    aria-invalid={Boolean(error)}
                     value={username}
-                    onChange={(event) => setUsername(event.target.value)}
+                    onChange={(event) => {
+                      setUsername(event.target.value);
+                      if (error) setError("");
+                    }}
                     placeholder="dein.name"
                     autoComplete="username"
                     autoFocus
@@ -137,9 +147,14 @@ export function LoginPage() {
                   <span className="auth-password">
                     <input
                       id="password"
+                      className={error ? "has-error" : undefined}
+                      aria-invalid={Boolean(error)}
                       type={showPassword ? "text" : "password"}
                       value={password}
-                      onChange={(event) => setPassword(event.target.value)}
+                      onChange={(event) => {
+                        setPassword(event.target.value);
+                        if (error) setError("");
+                      }}
                       placeholder="••••••••"
                       autoComplete="current-password"
                       required
@@ -154,7 +169,7 @@ export function LoginPage() {
                     </button>
                   </span>
                 </label>
-                {error && <p className="auth-alert" role="alert">{error}</p>}
+                {error && <AuthNotification message={error} onClose={() => setError("")} />}
                 <button type="submit" className="btn auth-submit" disabled={submitting}>
                   {submitting ? <span className="btn-wait"><span className="spinner spinner-sm" /> Anmeldung läuft</span> : <>Anmelden <ArrowRight size={17} /></>}
                 </button>
@@ -169,6 +184,26 @@ export function LoginPage() {
           <p>© {new Date().getFullYear()} BACKTURN Entertainment</p>
         </footer>
       </main>
+    </div>
+  );
+}
+
+function AuthNotification({ message, onClose }: { message: string; onClose: () => void }) {
+  return (
+    <div className="auth-notification" role="alert">
+      <span className="auth-notification-icon"><XCircle size={18} /></span>
+      <div className="auth-notification-content">
+        <strong>Anmeldung fehlgeschlagen</strong>
+        <p>{message}</p>
+      </div>
+      <button
+        type="button"
+        className="auth-notification-close"
+        onClick={onClose}
+        aria-label="Meldung schließen"
+      >
+        <X size={14} />
+      </button>
     </div>
   );
 }

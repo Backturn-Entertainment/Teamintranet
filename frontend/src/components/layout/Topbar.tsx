@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { ChevronDown, LogOut, Menu, Search, Settings } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
@@ -24,6 +24,17 @@ export function Topbar({ onMenu, onSearch }: TopbarProps) {
   };
 
   const closeProfile = () => profileRef.current?.removeAttribute("open");
+
+  useEffect(() => {
+    const onOutsideClick = (event: PointerEvent) => {
+      const element = profileRef.current;
+      if (element?.open && !element.contains(event.target as Node)) {
+        element.removeAttribute("open");
+      }
+    };
+    document.addEventListener("pointerdown", onOutsideClick);
+    return () => document.removeEventListener("pointerdown", onOutsideClick);
+  }, []);
 
   return (
     <header className="topbar">
@@ -63,7 +74,7 @@ export function Topbar({ onMenu, onSearch }: TopbarProps) {
                 <span>@{user?.username}</span>
               </div>
             </div>
-            <NavLink to="/settings" className="dropdown-link" onClick={closeProfile}>
+            <NavLink to="/settings" className="dropdown-link" onClick={closeProfile} viewTransition>
               <Settings size={16} /> Einstellungen
             </NavLink>
             <button type="button" className="dropdown-link danger" onClick={handleLogout}>

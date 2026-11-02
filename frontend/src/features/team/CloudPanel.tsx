@@ -184,28 +184,28 @@ export function CloudPanel() {
                 const Icon = iconFor(file);
                 return (
                   <tr key={file.id}>
-                    <td>
+                    <td data-label="Datei">
                       <span className="file-cell">
                         <span className="file-icon"><Icon size={18} /></span>
                         <strong title={file.name}>{file.name}</strong>
                       </span>
                     </td>
-                    <td>{file.folder ? <span className="code-chip">{file.folder}</span> : "–"}</td>
-                    <td>{formatFileSize(file.size)}</td>
-                    <td>
+                    <td data-label="Ordner">{file.folder ? <span className="code-chip">{file.folder}</span> : "–"}</td>
+                    <td data-label="Größe">{formatFileSize(file.size)}</td>
+                    <td data-label="Besitzer">
                       <span className="table-user">
                         <Avatar name={file.ownerName} src={file.ownerAvatar} size="xs" />
                         {file.ownerName}
                       </span>
                     </td>
-                    <td>
+                    <td data-label="Sichtbarkeit">
                       {file.visibility === "team" ? (
                         <Badge tone="info"><Users size={11} /> Team</Badge>
                       ) : (
                         <Badge tone="neutral"><Lock size={11} /> Privat</Badge>
                       )}
                     </td>
-                    <td>{formatDateTime(file.createdAt)}</td>
+                    <td data-label="Hochgeladen">{formatDateTime(file.createdAt)}</td>
                     <td className="cell-actions">
                       <a className="icon-button" href={endpoints.cloud.downloadUrl(file.id)} title="Herunterladen">
                         <Download size={15} />

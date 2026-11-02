@@ -1,27 +1,41 @@
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { CheckCircle2, Info, TriangleAlert, X, XCircle } from "lucide-react";
+import { CheckCircle2, Sparkles, TriangleAlert, X, XCircle } from "lucide-react";
 
 type ToastKind = "success" | "error" | "warning" | "info";
+
+interface ToastOptions {
+  title?: string;
+  duration?: number;
+}
 
 interface Toast {
   id: number;
   kind: ToastKind;
+  title: string;
   message: string;
+  duration: number;
 }
 
 interface ToastContextValue {
-  push: (kind: ToastKind, message: string) => void;
-  success: (message: string) => void;
-  error: (message: string) => void;
-  warning: (message: string) => void;
-  info: (message: string) => void;
+  push: (kind: ToastKind, message: string, options?: ToastOptions) => void;
+  success: (message: string, options?: ToastOptions) => void;
+  error: (message: string, options?: ToastOptions) => void;
+  warning: (message: string, options?: ToastOptions) => void;
+  info: (message: string, options?: ToastOptions) => void;
 }
 
 const ToastContext = createContext<ToastContextValue | null>(null);
 let nextToastId = 1;
 
-/** Globale, nicht blockierende Rückmeldungen für alle Aktionen. */
+const defaultTitles: Record<ToastKind, string> = {
+  success: "Erfolgreich",
+  error: "Aktion fehlgeschlagen",
+  warning: "Hinweis",
+  info: "Information"
+};
+
+/** Globale Statusmeldungen im Stil der Novro-Referenz. */
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
 
@@ -30,10 +44,20 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const push = useCallback(
-    (kind: ToastKind, message: string) => {
+    (kind: ToastKind, message: string, options?: ToastOptions) => {
       const id = nextToastId++;
-      setToasts((current) => [...current, { id, kind, message }]);
-      window.setTimeout(() => remove(id), 4500);
+      const duration = options?.duration ?? 4500;
+      setToasts((current) => [
+        ...current.slice(-2),
+        {
+          id,
+          kind,
+          title: options?.title ?? defaultTitles[kind],
+          message,
+          duration
+        }
+      ]);
+      window.setTimeout(() => remove(id), duration);
     },
     [remove]
   );
@@ -41,37 +65,45 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const value = useMemo<ToastContextValue>(
     () => ({
       push,
-      success: (message) => push("success", message),
-      error: (message) => push("error", message),
-      warning: (message) => push("warning", message),
-      info: (message) => push("info", message)
+      success: (message, options) => push("success", message, options),
+      error: (message, options) => push("error", message, options),
+      warning: (message, options) => push("warning", message, options),
+      info: (message, options) => push("info", message, options)
     }),
     [push]
   );
 
   const icons: Record<ToastKind, ReactNode> = {
-    success: <CheckCircle2 size={18} />,
-    error: <XCircle size={18} />,
-    warning: <TriangleAlert size={18} />,
-    info: <Info size={18} />
+    success: <CheckCircle2 size={19} />,
+    error: <XCircle size={19} />,
+    warning: <TriangleAlert size={19} />,
+    info: <Sparkles size={18} />
   };
 
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <div className="toast-viewport" role="status" aria-live="polite">
+      <div className="toast-viewport" role="region" aria-label="Benachrichtigungen">
         {toasts.map((toast) => (
-          <div key={toast.id} className={`toast toast-${toast.kind}`}>
+          <div key={toast.id} className={`toast toast-${toast.kind}`} role="status" aria-live="polite">
             <span className="toast-icon">{icons[toast.kind]}</span>
-            <span className="toast-message">{toast.message}</span>
+            <div className="toast-content">
+              <p className="toast-title">{toast.title}</p>
+              <p className="toast-message">{toast.message}</p>
+            </div>
             <button
               type="button"
               className="toast-close"
               onClick={() => remove(toast.id)}
               aria-label="Meldung schließen"
             >
-              <X size={14} />
+              <X size={15} />
             </button>
+            <span
+              className="toast-timer"
+              style={{ animationDuration: `${toast.duration}ms` }}
+              aria-hidden="true"
+            />
           </div>
         ))}
       </div>

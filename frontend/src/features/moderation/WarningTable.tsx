@@ -30,18 +30,18 @@ export function WarningTable({ items, canManage, onRevoke }: WarningTableProps) 
         <tbody>
           {items.map((warning) => (
             <tr key={warning.id}>
-              <td>
+              <td data-label="Mitglied">
                 <span className="table-user">
                   <Avatar name={warning.userName} src={warning.userAvatar} size="xs" />
                   <strong>{warning.userName}</strong>
                 </span>
               </td>
-              <td className="cell-reason">{warning.reason}</td>
-              <td><Badge tone={severityTones[warning.severity]}>{severityLabels[warning.severity]}</Badge></td>
-              <td><strong>{warning.points}</strong></td>
-              <td>{warning.moderatorName}</td>
-              <td>{formatDateTime(warning.createdAt)}</td>
-              <td>
+              <td className="cell-reason" data-label="Grund">{warning.reason}</td>
+              <td data-label="Schwere"><Badge tone={severityTones[warning.severity]}>{severityLabels[warning.severity]}</Badge></td>
+              <td data-label="Punkte"><strong>{warning.points}</strong></td>
+              <td data-label="Von">{warning.moderatorName}</td>
+              <td data-label="Datum">{formatDateTime(warning.createdAt)}</td>
+              <td data-label="Status">
                 {warning.active ? (
                   <Badge tone="warning" dot>Aktiv</Badge>
                 ) : (

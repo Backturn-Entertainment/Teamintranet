@@ -286,7 +286,7 @@ hr {
 @keyframes toast-in {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.98);
+    transform: translateY(-12px) scale(0.97);
   }
   to {
     opacity: 1;
@@ -313,6 +313,39 @@ hr {
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 360ms;
+  animation-timing-function: var(--ease);
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  animation-name: view-out;
+}
+
+::view-transition-new(root) {
+  animation-name: view-in;
+}
+
+@keyframes view-out {
+  to {
+    opacity: 0;
+    transform: scale(1.01);
+  }
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 

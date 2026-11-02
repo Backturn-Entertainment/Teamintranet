@@ -28,17 +28,17 @@ export function BanTable({ items, canManage, onLift }: BanTableProps) {
         <tbody>
           {items.map((ban) => (
             <tr key={ban.id}>
-              <td>
+              <td data-label="Mitglied">
                 <span className="table-user">
                   <Avatar name={ban.userName} src={ban.userAvatar} size="xs" />
                   <strong>{ban.userName}</strong>
                 </span>
               </td>
-              <td className="cell-reason">{ban.reason}</td>
-              <td>{ban.moderatorName}</td>
-              <td>{formatDateTime(ban.createdAt)}</td>
-              <td>{ban.expiresAt ? formatDateTime(ban.expiresAt) : "Unbegrenzt"}</td>
-              <td>{ban.active ? <Badge tone="danger" dot>Aktiv</Badge> : <Badge tone="neutral">Aufgehoben</Badge>}</td>
+              <td className="cell-reason" data-label="Grund">{ban.reason}</td>
+              <td data-label="Von">{ban.moderatorName}</td>
+              <td data-label="Seit">{formatDateTime(ban.createdAt)}</td>
+              <td data-label="Läuft ab">{ban.expiresAt ? formatDateTime(ban.expiresAt) : "Unbegrenzt"}</td>
+              <td data-label="Status">{ban.active ? <Badge tone="danger" dot>Aktiv</Badge> : <Badge tone="neutral">Aufgehoben</Badge>}</td>
               {canManage && (
                 <td className="cell-actions">
                   {ban.active && (

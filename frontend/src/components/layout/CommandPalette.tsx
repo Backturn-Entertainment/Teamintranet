@@ -56,7 +56,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   if (!open) return null;
 
   const go = (to: string) => {
-    navigate(to);
+    navigate(to, { viewTransition: true });
     onClose();
   };
 

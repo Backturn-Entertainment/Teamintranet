@@ -3,6 +3,7 @@ import { formatTimeAgo } from "../../lib/format";
 import type { NewsItem } from "../../lib/types";
 import { Avatar } from "../ui/Avatar";
 import { Badge } from "../ui/Badge";
+import { NewsBody } from "./NewsBody";
 
 interface NewsCardProps {
   item: NewsItem;
@@ -42,7 +43,7 @@ export function NewsCard({ item, compact = false, canManage, onEdit, onDelete }:
         </div>
       </header>
       <h2 className="news-title">{item.title}</h2>
-      <p className="news-body">{item.body}</p>
+      <NewsBody body={item.body} compact={compact} />
     </article>
   );
 }

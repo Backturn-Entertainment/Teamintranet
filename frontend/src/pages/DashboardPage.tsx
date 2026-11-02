@@ -139,16 +139,6 @@ export function DashboardPage() {
               <UpcomingAbsences vacations={data.upcomingAbsences} />
             </section>
 
-            <section className="panel dashboard-navigator">
-              <header className="panel-heading">
-                <div>
-                  <h2>Navigator</h2>
-                  <p>Direkt zu deinen Werkzeugen</p>
-                </div>
-              </header>
-              <Navigator />
-            </section>
-
             {can("audit.view") && data.recentActivity && (
               <section className="panel">
                 <header className="panel-heading">
@@ -160,6 +150,16 @@ export function DashboardPage() {
                 <ActivityFeed entries={data.recentActivity} />
               </section>
             )}
+
+            <section className="panel dashboard-navigator">
+              <header className="panel-heading">
+                <div>
+                  <h2>Navigator</h2>
+                  <p>Direkt zu deinen Werkzeugen</p>
+                </div>
+              </header>
+              <Navigator />
+            </section>
           </div>
         </>
       )}

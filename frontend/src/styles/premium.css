@@ -178,6 +178,14 @@
   font-size: 13px;
 }
 
+.auth-field input.has-error {
+  border-color: rgba(255, 100, 110, 0.62);
+  box-shadow:
+    0 0 0 3px rgba(224, 62, 62, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  color: #ffd6d8;
+}
+
 .auth-password {
   position: relative;
   display: block;
@@ -233,15 +241,75 @@
   border-top-color: #120a1d;
 }
 
-.auth-alert {
-  padding: 9px 13px;
-  border: 1px solid rgba(255, 100, 110, 0.22);
-  border-radius: 12px;
-  background: rgba(224, 62, 62, 0.1);
-  color: #ffc4c8;
+.auth-notification {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 38px 13px 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 100, 110, 0.2);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(48, 20, 31, 0.94), rgba(25, 9, 17, 0.96));
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.3),
+    0 1px 0 rgba(255, 255, 255, 0.09) inset;
+  animation: toast-in 0.35s var(--ease) both;
+}
+
+.auth-notification-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f87171, #b91c1c);
+  box-shadow:
+    0 7px 16px rgba(185, 28, 28, 0.26),
+    0 1px 0 rgba(255, 255, 255, 0.24) inset;
+  color: #fff;
+}
+
+.auth-notification-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.auth-notification-content strong {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.auth-notification-content p {
+  color: rgba(255, 255, 255, 0.52);
   font-size: 11px;
   line-height: 1.45;
-  text-align: center;
+}
+
+.auth-notification-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.34);
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.auth-notification-close:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
 }
 
 .auth-help {
@@ -346,6 +414,81 @@
   border-color: rgba(255, 255, 255, 0.13);
 }
 
+.news-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  white-space: normal;
+}
+
+.news-body p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 12.5px;
+  line-height: 1.68;
+}
+
+.news-body ul {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 1px 0;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.news-body li {
+  padding-left: 2px;
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.news-body li::marker {
+  color: var(--accent-strong);
+}
+
+.news-body h2,
+.news-body h3 {
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.news-body code {
+  padding: 1px 5px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11px;
+}
+
+.news-body a {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-decoration-color: rgba(192, 132, 252, 0.36);
+  text-underline-offset: 2px;
+}
+
+.news-body a:hover {
+  color: #eeddff;
+}
+
+.news-card.is-compact .news-body {
+  display: flex;
+  max-height: 4.5em;
+  overflow: hidden;
+  -webkit-line-clamp: unset;
+  mask-image: linear-gradient(180deg, #000 48%, transparent);
+}
+
+.news-card.is-compact .news-body p,
+.news-card.is-compact .news-body li {
+  font-size: 12px;
+}
+
 .navigator-card {
   border-color: rgba(255, 255, 255, 0.075);
   border-radius: 17px;
@@ -380,6 +523,14 @@
 
 .admin-shell {
   padding: 20px;
+}
+
+.role-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.project-admin-grid {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }
 
 .role-card,
@@ -556,6 +707,8 @@
 
   .settings-user {
     padding: 2px 4px 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
   }
 
   .settings-nav {
@@ -576,6 +729,17 @@
 
   .account-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile-avatar-column {
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile-avatar-column small {
+    flex-basis: auto;
+    text-align: center;
   }
 
   .settings-panel {
@@ -628,12 +792,5 @@
 
   .profile-settings {
     gap: 16px;
-  }
-
-  .profile-avatar-column {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    text-align: left;
   }
 }

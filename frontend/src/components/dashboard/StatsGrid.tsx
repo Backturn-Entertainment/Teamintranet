@@ -12,11 +12,11 @@ interface StatDefinition {
 
 const stats: StatDefinition[] = [
   { key: "members", label: "Teammitglieder", icon: UsersRound, tone: "violet", hint: "aktive Accounts" },
-  { key: "online", label: "Jetzt online", icon: Radio, tone: "success", hint: "letzte 15 Minuten" },
+  { key: "online", label: "Jetzt online", icon: Radio, tone: "success", hint: "letzte 15 Min." },
   { key: "warnings", label: "Aktive Verwarnungen", icon: ShieldAlert, tone: "warning", hint: "offene Fälle" },
-  { key: "bans", label: "Aktive Bans", icon: Ban, tone: "danger", hint: "gesperrte Accounts" },
-  { key: "pendingVacations", label: "Urlaubsanträge", icon: Plane, tone: "info", hint: "warten auf Entscheidung" },
-  { key: "activeProjects", label: "Aktive Projekte", icon: FolderKanban, tone: "lime", hint: "in Bearbeitung" }
+  { key: "bans", label: "Aktive Bans", icon: Ban, tone: "danger", hint: "gesperrt" },
+  { key: "pendingVacations", label: "Urlaubsanträge", icon: Plane, tone: "info", hint: "offen" },
+  { key: "activeProjects", label: "Aktive Projekte", icon: FolderKanban, tone: "lime", hint: "in Arbeit" }
 ];
 
 /** Kompakte Kennzahlenleiste für den ersten Blick. */

@@ -124,11 +124,11 @@ export function AuditPanel() {
             <tbody>
               {filtered.map((entry) => (
                 <tr key={entry.id}>
-                  <td className="cell-nowrap">{formatDateTime(entry.createdAt)}</td>
-                  <td><strong>{entry.actorName}</strong></td>
-                  <td><span className="code-chip">{actionLabels[entry.action] ?? entry.action}</span></td>
-                  <td className="cell-reason">{entry.details || "–"}</td>
-                  <td>{entry.targetType ? `${entry.targetType} #${entry.targetId}` : "–"}</td>
+                  <td className="cell-nowrap" data-label="Zeitpunkt">{formatDateTime(entry.createdAt)}</td>
+                  <td data-label="Akteur"><strong>{entry.actorName}</strong></td>
+                  <td data-label="Aktion"><span className="code-chip">{actionLabels[entry.action] ?? entry.action}</span></td>
+                  <td className="cell-reason" data-label="Details">{entry.details || "–"}</td>
+                  <td data-label="Ziel">{entry.targetType ? `${entry.targetType} #${entry.targetId}` : "–"}</td>
                 </tr>
               ))}
             </tbody>

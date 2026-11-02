@@ -139,7 +139,7 @@ export function UsersPanel() {
           <tbody>
             {filtered.map((entry) => (
               <tr key={entry.id}>
-                <td>
+                <td data-label="Mitglied">
                   <span className="table-user">
                     <Avatar name={entry.displayName} src={entry.avatar} size="sm" ringColor={entry.roleColor} />
                     <span>
@@ -148,8 +148,8 @@ export function UsersPanel() {
                     </span>
                   </span>
                 </td>
-                <td>{entry.email || "–"}</td>
-                <td>
+                <td data-label="E-Mail">{entry.email || "–"}</td>
+                <td data-label="Rolle">
                   <select
                     className="table-select"
                     value={entry.roleId}
@@ -165,8 +165,8 @@ export function UsersPanel() {
                     ))}
                   </select>
                 </td>
-                <td>{entry.totpEnabled ? <Badge tone="success">Aktiv</Badge> : <Badge tone="neutral">Aus</Badge>}</td>
-                <td>
+                <td data-label="2FA">{entry.totpEnabled ? <Badge tone="success">Aktiv</Badge> : <Badge tone="neutral">Aus</Badge>}</td>
+                <td data-label="Status">
                   {entry.isBanned ? (
                     <Badge tone="danger" dot>Gesperrt</Badge>
                   ) : entry.isActive ? (
@@ -175,7 +175,7 @@ export function UsersPanel() {
                     <Badge tone="neutral">Deaktiviert</Badge>
                   )}
                 </td>
-                <td>{entry.lastSeenAt ? formatTimeAgo(entry.lastSeenAt) : "Noch nie"}</td>
+                <td data-label="Zuletzt aktiv">{entry.lastSeenAt ? formatTimeAgo(entry.lastSeenAt) : "Noch nie"}</td>
                 <td className="cell-actions">
                   {canManageTarget(entry) && (
                     <>
