@@ -32,8 +32,8 @@
   height: 35px;
   flex: 0 0 auto;
   border-radius: 10px;
-  background: rgba(139, 92, 246, 0.1);
-  color: #c4b5fd;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e4e4e7;
 }
 
 .stat-card > div {
@@ -66,7 +66,7 @@
   text-overflow: ellipsis;
 }
 
-.stat-violet .stat-icon { background: rgba(139, 92, 246, 0.12); color: #c4b5fd; }
+.stat-neutral .stat-icon { background: rgba(255, 255, 255, 0.07); color: #e4e4e7; }
 .stat-success .stat-icon { background: rgba(34, 197, 94, 0.11); color: #86efac; }
 .stat-warning .stat-icon { background: rgba(245, 158, 11, 0.11); color: #fcd34d; }
 .stat-danger .stat-icon { background: rgba(244, 63, 94, 0.11); color: #fda4af; }
@@ -256,7 +256,7 @@
   max-width: 34px;
   margin: 0 auto;
   border-radius: 5px 5px 2px 2px;
-  background: linear-gradient(180deg, #a78bfa, rgba(139, 92, 246, 0.28));
+  background: linear-gradient(180deg, #d4d4d8, rgba(113, 113, 122, 0.28));
   transition: height 0.35s ease;
 }
 
@@ -339,7 +339,7 @@
   height: 22px;
   flex: 0 0 auto;
   border-radius: 7px;
-  background: rgba(139, 92, 246, 0.09);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--accent-strong);
 }
 
@@ -443,8 +443,8 @@
 
 .navigator-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(139, 92, 246, 0.32);
-  background: rgba(139, 92, 246, 0.07);
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.055);
 }
 
 .navigator-icon {
@@ -454,8 +454,8 @@
   height: 40px;
   flex: 0 0 auto;
   border-radius: 11px;
-  background: rgba(139, 92, 246, 0.12);
-  color: #c4b5fd;
+  background: rgba(255, 255, 255, 0.07);
+  color: #e4e4e7;
 }
 
 .navigator-success .navigator-icon { background: rgba(34, 197, 94, 0.1); color: #86efac; }
@@ -772,8 +772,8 @@
   height: 31px;
   flex: 0 0 auto;
   border-radius: 8px;
-  background: rgba(139, 92, 246, 0.09);
-  color: #c4b5fd;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e4e4e7;
 }
 
 .upload-drop {
@@ -792,8 +792,8 @@
 }
 
 .upload-drop:hover {
-  border-color: rgba(139, 92, 246, 0.5);
-  background: rgba(139, 92, 246, 0.05);
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.045);
 }
 
 .upload-icon {
@@ -803,8 +803,8 @@
   height: 46px;
   margin-bottom: 4px;
   border-radius: 14px;
-  background: rgba(139, 92, 246, 0.11);
-  color: #c4b5fd;
+  background: rgba(255, 255, 255, 0.07);
+  color: #e4e4e7;
 }
 
 .upload-drop strong {
@@ -1092,7 +1092,7 @@
   padding: 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: rgba(139, 92, 246, 0.05);
+  background: rgba(255, 255, 255, 0.045);
   color: var(--accent-strong);
 }
 
@@ -1129,8 +1129,8 @@
   height: 42px;
   flex: 0 0 auto;
   border-radius: 12px;
-  background: rgba(88, 101, 242, 0.14);
-  color: #a5b4fc;
+  background: rgba(255, 255, 255, 0.07);
+  color: #e4e4e7;
 }
 
 .discord-status > div {
@@ -1289,8 +1289,8 @@
 }
 
 .settings-nav button.is-active {
-  background: rgba(139, 92, 246, 0.1);
-  border-color: rgba(139, 92, 246, 0.2);
+  background: rgba(255, 255, 255, 0.075);
+  border-color: rgba(255, 255, 255, 0.18);
   color: var(--text);
 }
 
@@ -1306,7 +1306,7 @@
 }
 
 .settings-nav button.is-active > span:first-child {
-  background: rgba(139, 92, 246, 0.15);
+  background: rgba(255, 255, 255, 0.11);
   color: var(--accent-strong);
 }
 
@@ -1463,8 +1463,8 @@
   height: 36px;
   flex: 0 0 auto;
   border-radius: 10px;
-  background: rgba(139, 92, 246, 0.1);
-  color: #c4b5fd;
+  background: rgba(255, 255, 255, 0.065);
+  color: #e4e4e7;
 }
 
 .security-icon.is-on {
@@ -1523,101 +1523,6 @@
   letter-spacing: 0.04em;
   word-break: break-all;
   text-align: center;
-}
-
-.preset-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.preset-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: rgba(148, 163, 184, 0.025);
-  text-align: left;
-  transition: border-color 0.16s ease, transform 0.16s ease;
-}
-
-.preset-card:hover:not(:disabled) {
-  transform: translateY(-2px);
-  border-color: var(--border-strong);
-}
-
-.preset-card.is-active {
-  border-color: rgba(139, 92, 246, 0.55);
-  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.13);
-}
-
-.preset-swatch {
-  position: relative;
-  display: block;
-  height: 68px;
-  border-radius: 8px;
-  background-color: #0b1019;
-}
-
-.preset-aurora {
-  background-image: radial-gradient(120px 80px at 15% 0%, rgba(139, 92, 246, 0.7), transparent 70%), radial-gradient(120px 90px at 90% 100%, rgba(34, 197, 94, 0.5), transparent 70%);
-}
-
-.preset-midnight {
-  background-image: radial-gradient(140px 100px at 10% 0%, rgba(37, 99, 235, 0.7), transparent 70%), radial-gradient(120px 90px at 90% 100%, rgba(14, 165, 233, 0.45), transparent 70%);
-}
-
-.preset-forest {
-  background-image: radial-gradient(130px 90px at 10% 0%, rgba(34, 197, 94, 0.65), transparent 70%), radial-gradient(120px 80px at 90% 100%, rgba(20, 184, 166, 0.45), transparent 70%);
-}
-
-.preset-ember {
-  background-image: radial-gradient(130px 90px at 10% 0%, rgba(239, 68, 68, 0.65), transparent 70%), radial-gradient(120px 90px at 90% 100%, rgba(245, 158, 11, 0.5), transparent 70%);
-}
-
-.preset-nebula {
-  background-image: radial-gradient(130px 90px at 10% 0%, rgba(236, 72, 153, 0.65), transparent 70%), radial-gradient(130px 90px at 90% 100%, rgba(139, 92, 246, 0.6), transparent 70%);
-}
-
-.preset-graphite {
-  background-image: radial-gradient(130px 90px at 10% 0%, rgba(148, 163, 184, 0.45), transparent 70%), radial-gradient(120px 90px at 90% 100%, rgba(100, 116, 139, 0.35), transparent 70%);
-}
-
-.preset-check {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: rgba(139, 92, 246, 0.92);
-  color: #fff;
-}
-
-.preset-text {
-  display: flex;
-  flex-direction: column;
-  padding: 0 2px 2px;
-  line-height: 1.35;
-}
-
-.preset-text strong {
-  font-size: 11.5px;
-}
-
-.preset-text small {
-  color: var(--text-muted);
-  font-size: 9.5px;
-}
-
-.preset-loading {
-  position: absolute;
-  align-self: center;
-  color: #fff;
 }
 
 .custom-background {

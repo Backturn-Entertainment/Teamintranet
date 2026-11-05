@@ -24,11 +24,11 @@ type seedRole struct {
 func Seed(db *sql.DB, adminPassword string) error {
 	roles := []seedRole{
 		{
-			Name: "Administrator", Color: "#f43f5e", Level: 100, System: true,
+			Name: "Administrator", Color: "#e4e4e7", Level: 100, System: true,
 			Permissions: []string{"*"},
 		},
 		{
-			Name: "Leitung", Color: "#a855f7", Level: 80,
+			Name: "Leitung", Color: "#a1a1aa", Level: 80,
 			Permissions: []string{
 				"news.view", "news.manage",
 				"moderation.view", "moderation.warn", "moderation.ban", "moderation.manage",
@@ -38,7 +38,7 @@ func Seed(db *sql.DB, adminPassword string) error {
 			},
 		},
 		{
-			Name: "Moderator", Color: "#06b6d4", Level: 50,
+			Name: "Moderator", Color: "#8b8b93", Level: 50,
 			Permissions: []string{
 				"news.view",
 				"moderation.view", "moderation.warn", "moderation.ban", "moderation.manage",
@@ -46,7 +46,7 @@ func Seed(db *sql.DB, adminPassword string) error {
 			},
 		},
 		{
-			Name: "Mitglied", Color: "#64748b", Level: 10,
+			Name: "Mitglied", Color: "#71717a", Level: 10,
 			Permissions: []string{"news.view", "team.vacations", "team.cloud"},
 		},
 	}

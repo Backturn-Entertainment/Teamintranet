@@ -1,18 +1,53 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ChangeEvent } from "react";
-import { Check, ImageUp } from "lucide-react";
+import {
+  CalendarDays,
+  Check,
+  CloudRain,
+  Flower2,
+  Gift,
+  ImageUp,
+  LayoutGrid,
+  MoonStar,
+  Snowflake,
+  Sun,
+  TreeDeciduous
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 import { endpoints } from "../../lib/endpoints";
 import { errorMessage } from "../../lib/api";
+import {
+  resolveTheme,
+  resolveThemeSetting,
+  seasonalTheme,
+  THEMES,
+  themeById,
+  type ThemeId,
+  type ThemeSetting
+} from "../../lib/themes";
+import {
+  BACKGROUND_EVENT,
+  readLocalBackground,
+  writeLocalBackground
+} from "../../lib/themeStorage";
+import { ThemeScene } from "../../components/layout/ThemeScene";
 
-const presets = [
-  { id: "aurora", name: "Aurora", description: "Violett trifft Cyan" },
-  { id: "midnight", name: "Midnight", description: "Ruhiges Nachtblau" },
-  { id: "forest", name: "Forest", description: "Tiefes Grün" },
-  { id: "ember", name: "Ember", description: "Warmes Rot-Orange" },
-  { id: "nebula", name: "Nebula", description: "Magenta im All" },
-  { id: "graphite", name: "Graphite", description: "Neutral und klar" }
+const icons: Record<ThemeId, LucideIcon> = {
+  autumn: TreeDeciduous,
+  winter: Snowflake,
+  christmas: Gift,
+  spring: Flower2,
+  summer: Sun,
+  midnight: MoonStar,
+  rain: CloudRain,
+  graphite: LayoutGrid
+};
+
+const groups = [
+  { key: "season", label: "Jahreszeiten", themes: THEMES.filter((theme) => theme.group === "season") },
+  { key: "mood", label: "Stimmungen", themes: THEMES.filter((theme) => theme.group === "mood") }
 ];
 
 /** Hintergrund auswählen oder eigenes Bild hochladen. */
@@ -21,19 +56,42 @@ export function AppearancePanel() {
   const { success, error: toastError } = useToast();
   const [saving, setSaving] = useState("");
   const [uploading, setUploading] = useState(false);
+  const [localBackground, setLocalBackground] = useState(() => readLocalBackground(user?.id));
+
+  useEffect(() => {
+    const sync = () => setLocalBackground(readLocalBackground(user?.id));
+    sync();
+    window.addEventListener(BACKGROUND_EVENT, sync);
+    return () => window.removeEventListener(BACKGROUND_EVENT, sync);
+  }, [user?.id]);
 
   if (!user) return null;
-  const isCustom = user.background.startsWith("/uploads/");
 
-  const choosePreset = async (preset: string) => {
-    if (user.background === preset || saving) return;
+  const background = localBackground ?? user.background;
+  const isCustom = background.startsWith("/uploads/");
+  const activeSetting = resolveThemeSetting(background);
+  const activeTheme = themeById(resolveTheme(background));
+  const seasonTheme = seasonalTheme();
+  const season = themeById(seasonTheme);
+
+  const choosePreset = async (preset: ThemeSetting) => {
+    if (activeSetting === preset || saving) return;
     setSaving(preset);
     try {
       const response = await endpoints.profile.update({ background: preset });
+      writeLocalBackground(user.id, null);
       applySession(response);
       success("Hintergrund aktualisiert.");
     } catch (saveError) {
-      toastError(errorMessage(saveError));
+      const message = errorMessage(saveError);
+      // Ältere Server-Builds kennen die neuen Szenen noch nicht. Die Auswahl
+      // wird dann lokal angewendet, bis der Server aktualisiert wurde.
+      if (message.toLowerCase().includes("unbekannter hintergrund")) {
+        writeLocalBackground(user.id, preset);
+        success("Darstellung aktualisiert.");
+      } else {
+        toastError(message);
+      }
     } finally {
       setSaving("");
     }
@@ -51,6 +109,7 @@ export function AppearancePanel() {
     setUploading(true);
     try {
       const response = await endpoints.profile.uploadBackground(formData);
+      writeLocalBackground(user.id, null);
       applySession(response);
       success("Hintergrundbild aktualisiert.");
     } catch (uploadError) {
@@ -63,33 +122,77 @@ export function AppearancePanel() {
 
   return (
     <>
-      <div className="panel-heading">
+      <div className="panel-heading appearance-heading">
         <div>
           <h2>Darstellung</h2>
-          <p>Wähle einen Farbverlauf oder lade dein eigenes Hintergrundbild.</p>
+          <p>Wähle eine Jahreszeit oder eine ruhige Stimmung für dein Intranet.</p>
         </div>
+        <span className="appearance-current">
+          <span className="appearance-current-dot" />
+          {isCustom ? "Eigenes Bild" : activeSetting === "auto" ? `Automatisch · ${activeTheme.name}` : activeTheme.name}
+        </span>
       </div>
 
-      <div className="preset-grid">
-        {presets.map((preset) => (
+      <section className="preset-group">
+        <h3 className="preset-group-title">Automatisch</h3>
+        <div className="preset-grid preset-grid-auto">
           <button
-            key={preset.id}
             type="button"
-            className={`preset-card ${user.background === preset.id ? "is-active" : ""}`}
-            onClick={() => choosePreset(preset.id)}
+            className={`preset-card preset-card-auto ${activeSetting === "auto" ? "is-active" : ""}`}
+            onClick={() => choosePreset("auto")}
             disabled={Boolean(saving)}
+            aria-pressed={activeSetting === "auto"}
           >
-            <span className={`preset-swatch preset-${preset.id}`}>
-              {user.background === preset.id && <span className="preset-check"><Check size={14} /></span>}
+            <span className="preset-swatch">
+              <ThemeScene theme={seasonTheme} />
+              <span className="preset-icon"><CalendarDays size={14} /></span>
+              {activeSetting === "auto" && <span className="preset-check"><Check size={14} /></span>}
+              {saving === "auto" && <span className="preset-loading">…</span>}
             </span>
             <span className="preset-text">
-              <strong>{preset.name}</strong>
-              <small>{preset.description}</small>
+              <strong>Mit den Jahreszeiten</strong>
+              <small>Aktuell {season.name} · wechselt automatisch mit dem Kalender</small>
             </span>
-            {saving === preset.id && <span className="preset-loading">…</span>}
           </button>
-        ))}
-      </div>
+        </div>
+      </section>
+
+      {groups.map((group) => (
+        <section className="preset-group" key={group.key}>
+          <h3 className="preset-group-title">{group.label}</h3>
+          <div className="preset-grid">
+            {group.themes.map((preset) => {
+              const Icon = icons[preset.id];
+              const isActive = !isCustom && activeSetting === preset.id;
+              return (
+                <button
+                  key={preset.id}
+                  type="button"
+                  className={`preset-card ${isActive ? "is-active" : ""}`}
+                  onClick={() => choosePreset(preset.id)}
+                  disabled={Boolean(saving)}
+                  aria-pressed={isActive}
+                >
+                  <span className="preset-swatch">
+                    <ThemeScene theme={preset.id} />
+                    <span className="preset-icon"><Icon size={14} /></span>
+                    {isActive && <span className="preset-check"><Check size={14} /></span>}
+                    {saving === preset.id && <span className="preset-loading">…</span>}
+                  </span>
+                  <span className="preset-text">
+                    <strong>{preset.name}</strong>
+                    <small>{preset.description}</small>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+
+      <p className="preset-hint">
+        Die Szenen bewegen sich dezent. Wenn dein System reduzierte Bewegung nutzt, bleiben sie ruhig.
+      </p>
 
       <section className="custom-background">
         <div>

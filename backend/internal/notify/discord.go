@@ -13,7 +13,7 @@ import (
 
 // Farben für Discord-Embeds, damit Meldungen schnell einzuordnen sind.
 const (
-	ColorInfo    = 0x6366f1
+	ColorInfo    = 0x71717a
 	ColorSuccess = 0x22c55e
 	ColorWarning = 0xf59e0b
 	ColorDanger  = 0xef4444

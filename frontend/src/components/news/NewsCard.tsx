@@ -29,7 +29,7 @@ export function NewsCard({ item, compact = false, canManage, onEdit, onDelete }:
           <span>{formatTimeAgo(item.createdAt)}</span>
         </div>
         <div className="news-badges">
-          {item.pinned && <Badge tone="violet"><Pin size={11} /> Angepinnt</Badge>}
+          {item.pinned && <Badge tone="accent"><Pin size={11} /> Angepinnt</Badge>}
           {canManage && (
             <div className="news-actions">
               <button type="button" className="icon-button" onClick={() => onEdit?.(item)} aria-label="Neuigkeit bearbeiten">

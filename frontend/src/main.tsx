@@ -9,6 +9,8 @@ import "./styles/layout.css";
 import "./styles/components.css";
 import "./styles/pages.css";
 import "./styles/premium.css";
+import "./styles/dashboard.css";
+import "./styles/themes.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

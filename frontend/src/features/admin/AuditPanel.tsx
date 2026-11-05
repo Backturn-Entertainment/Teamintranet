@@ -6,6 +6,10 @@ import { formatDateTime } from "../../lib/format";
 import type { AuditEntry } from "../../lib/types";
 import { LoadingView } from "../../components/ui/Spinner";
 import { EmptyState } from "../../components/ui/EmptyState";
+import { Pagination } from "../../components/ui/Pagination";
+
+/** Einträge pro Seite, wie eine Suchmaschine. */
+const PAGE_SIZE = 20;
 
 const actionLabels: Record<string, string> = {
   "auth.login": "Anmeldung",
@@ -48,6 +52,7 @@ export function AuditPanel() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
 
   const load = async () => {
     setLoading(true);
@@ -82,19 +87,28 @@ export function AuditPanel() {
       .toLowerCase()
       .includes(normalized)
   );
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const start = (safePage - 1) * PAGE_SIZE;
+  const pageEntries = filtered.slice(start, start + PAGE_SIZE);
 
   return (
     <>
       <div className="panel-heading panel-heading-actions">
         <div>
           <h2>Aktivitätsprotokoll</h2>
-          <p>Die letzten {entries.length} Einträge</p>
+          <p>{filtered.length === entries.length
+            ? `Die letzten ${entries.length} Einträge`
+            : `${filtered.length} von ${entries.length} Einträgen`}</p>
         </div>
         <label className="search-input compact">
           <Search size={15} />
           <input
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setPage(1);
+            }}
             placeholder="Protokoll durchsuchen…"
             aria-label="Protokoll durchsuchen"
           />
@@ -110,30 +124,41 @@ export function AuditPanel() {
           />
         </section>
       ) : (
-        <div className="table-wrap">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Zeitpunkt</th>
-                <th>Akteur</th>
-                <th>Aktion</th>
-                <th>Details</th>
-                <th>Ziel</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((entry) => (
-                <tr key={entry.id}>
-                  <td className="cell-nowrap" data-label="Zeitpunkt">{formatDateTime(entry.createdAt)}</td>
-                  <td data-label="Akteur"><strong>{entry.actorName}</strong></td>
-                  <td data-label="Aktion"><span className="code-chip">{actionLabels[entry.action] ?? entry.action}</span></td>
-                  <td className="cell-reason" data-label="Details">{entry.details || "–"}</td>
-                  <td data-label="Ziel">{entry.targetType ? `${entry.targetType} #${entry.targetId}` : "–"}</td>
+        <>
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Zeitpunkt</th>
+                  <th>Akteur</th>
+                  <th>Aktion</th>
+                  <th>Details</th>
+                  <th>Ziel</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {pageEntries.map((entry) => (
+                  <tr key={entry.id}>
+                    <td className="cell-nowrap" data-label="Zeitpunkt">{formatDateTime(entry.createdAt)}</td>
+                    <td data-label="Akteur"><strong>{entry.actorName}</strong></td>
+                    <td data-label="Aktion"><span className="code-chip">{actionLabels[entry.action] ?? entry.action}</span></td>
+                    <td className="cell-reason" data-label="Details">{entry.details || "–"}</td>
+                    <td data-label="Ziel">{entry.targetType ? `${entry.targetType} #${entry.targetId}` : "–"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="pagination-bar">
+            <span className="pagination-summary">
+              {filtered.length === 0
+                ? ""
+                : `Einträge ${start + 1}–${Math.min(start + PAGE_SIZE, filtered.length)} von ${filtered.length}`}
+            </span>
+            <Pagination current={safePage} total={totalPages} onChange={setPage} />
+          </div>
+        </>
       )}
     </>
   );

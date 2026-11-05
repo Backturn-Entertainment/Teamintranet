@@ -108,7 +108,7 @@ export function ProjectsPanel() {
                 </div>
               </header>
               {project.description && <p>{project.description}</p>}
-              <ProgressBar value={project.progress} tone={project.status === "completed" ? "success" : "violet"} />
+              <ProgressBar value={project.progress} tone={project.status === "completed" ? "success" : "neutral"} />
               <footer>
                 <span className="table-user">
                   <Avatar name={project.ownerName} src={project.ownerAvatar} size="xs" />

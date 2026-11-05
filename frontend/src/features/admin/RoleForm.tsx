@@ -17,7 +17,7 @@ interface RoleFormProps {
 /** Rolleneditor mit Berechtigungsmatrix. */
 export function RoleForm({ open, role, permissions, onClose, onSaved }: RoleFormProps) {
   const [name, setName] = useState(role?.name ?? "");
-  const [color, setColor] = useState(role?.color ?? "#8b5cf6");
+  const [color, setColor] = useState(role?.color ?? "#71717a");
   const [level, setLevel] = useState(role?.level ?? 10);
   const [selected, setSelected] = useState<string[]>(
     role ? role.permissions.filter((permission) => permission !== "*") : []

@@ -1,0 +1,216 @@
+/*
+ * Persönliches Dashboard-Raster.
+ * Ein zwölfspaltiges Raster, in dem Bereiche verschoben, skaliert und
+ * ausgeblendet werden können. Die Rastermaße müssen mit den Werten in
+ * `src/lib/dashboardLayout.ts` übereinstimmen (Zeile 56, Lücke 14).
+ */
+
+.dashboard-board {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.dashboard-widget {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 22px;
+  transition: opacity 0.18s ease;
+}
+
+.dashboard-widget.is-editing {
+  outline: 1.5px dashed rgba(255, 255, 255, 0.26);
+  outline-offset: 5px;
+}
+
+.dashboard-widget.is-dragging {
+  opacity: 0.42;
+}
+
+.dashboard-widget.is-drop-target.is-editing {
+  outline: 1.5px dashed rgba(255, 255, 255, 0.62);
+  outline-offset: 5px;
+}
+
+.widget-chrome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+}
+
+.widget-chrome-grip {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.45);
+  cursor: grab;
+}
+
+.widget-chrome-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #f4f4f5;
+}
+
+.widget-chrome-size {
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.widget-chrome-hide {
+  display: inline-flex;
+  height: 28px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 11px;
+  font-weight: 550;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.widget-chrome-hide:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.widget-body {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.widget-body > * {
+  min-width: 0;
+  flex: 1;
+}
+
+.widget-body .panel {
+  height: 100%;
+}
+
+.widget-body .dashboard-navigator {
+  grid-column: auto;
+}
+
+.dashboard-widget .stats-grid {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.widget-resize {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 5;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9px;
+  background: rgba(16, 16, 19, 0.92);
+  color: rgba(255, 255, 255, 0.9);
+  cursor: nwse-resize;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.18s ease;
+}
+
+.widget-resize:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+body.is-resizing-widget,
+body.is-resizing-widget * {
+  cursor: nwse-resize !important;
+  user-select: none !important;
+}
+
+.widget-tray {
+  padding: 18px 20px;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.widget-tray-heading h2 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.widget-tray-heading p {
+  margin-top: 3px;
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 11px;
+}
+
+.widget-tray-list {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.widget-tray-chip {
+  display: inline-flex;
+  height: 34px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #f4f4f5;
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.widget-tray-chip:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dashboard-edit-tip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 11px;
+}
+
+@media (max-width: 1080px) {
+  .dashboard-board {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-widget {
+    grid-column: 1 / -1 !important;
+  }
+}

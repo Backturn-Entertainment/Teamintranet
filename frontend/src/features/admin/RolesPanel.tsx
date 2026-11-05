@@ -90,7 +90,7 @@ export function RolesPanel() {
                 <strong>{role.name}</strong>
                 <span>Rang {role.level}</span>
               </div>
-              {role.isSystem && <Badge tone="danger">System</Badge>}
+              {role.isSystem && <Badge tone="neutral">System</Badge>}
             </header>
             <p>
               {role.permissions.includes("*")

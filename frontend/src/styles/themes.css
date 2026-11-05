@@ -1,0 +1,845 @@
+/*
+ * Jahreszeiten- und Stimmungs-Hintergründe.
+ * Jede Szene besteht aus Himmel, Landschaft und dezenten Partikeln.
+ * Bewusst ohne weiche Leuchtflächen: Tiefe entsteht über Ebenen, Kanten und Bewegung.
+ */
+
+.theme-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--scene-base, #0b0b0d);
+  isolation: isolate;
+  animation: scene-reveal 1s var(--ease) both;
+  pointer-events: none;
+}
+
+.theme-sky {
+  position: absolute;
+  inset: 0;
+  background: var(--scene-sky, linear-gradient(160deg, #18181b, #0b0b0d));
+}
+
+.theme-sun,
+.theme-moon,
+.theme-grid,
+.theme-landscape,
+.theme-lights {
+  position: absolute;
+  display: none;
+}
+
+.theme-sun,
+.theme-moon {
+  border-radius: 50%;
+}
+
+.theme-sun {
+  background: var(--scene-sun, #ffffff);
+}
+
+.theme-grid {
+  inset: 0;
+}
+
+.theme-landscape {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 66%;
+}
+
+.theme-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.theme-particles span {
+  position: absolute;
+  display: block;
+  left: var(--p-x);
+  width: var(--p-size);
+  height: var(--p-size);
+  opacity: var(--p-opacity);
+  animation-delay: var(--p-delay);
+  animation-duration: var(--p-duration);
+  animation-fill-mode: both;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  will-change: transform, opacity;
+}
+
+.theme-lights {
+  inset: 0;
+}
+
+.theme-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(6, 6, 8, 0.12), transparent 24%),
+    linear-gradient(180deg, rgba(6, 6, 8, 0.14) 0%, transparent 28%, transparent 62%, rgba(6, 6, 8, 0.46) 100%);
+  pointer-events: none;
+}
+
+.theme-grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.theme-landscape .ridge-far {
+  fill: var(--ridge-1);
+}
+
+.theme-landscape .ridge-mid {
+  fill: var(--ridge-2);
+}
+
+.theme-landscape .ridge-near {
+  fill: var(--ridge-3);
+}
+
+.theme-landscape .ridge-pine {
+  fill: var(--ridge-pine, var(--ridge-2));
+}
+
+.theme-landscape .ground {
+  fill: var(--ridge-3);
+}
+
+.theme-landscape .city {
+  fill: var(--ridge-2);
+}
+
+.theme-landscape .city-windows {
+  fill: rgba(231, 239, 246, 0.2);
+}
+
+/* Graphit */
+
+.theme-graphite {
+  --scene-base: #191a1e;
+  --scene-sky: linear-gradient(165deg, #27282d 0%, #191a1e 50%, #202126 100%);
+  --scene-line: rgba(255, 255, 255, 0.05);
+}
+
+.theme-graphite .theme-grid {
+  display: block;
+  background-image:
+    linear-gradient(var(--scene-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--scene-line) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 84%);
+  opacity: 0.75;
+}
+
+.theme-graphite .theme-sun {
+  top: -26vw;
+  right: -14vw;
+  display: block;
+  width: 58vw;
+  height: 58vw;
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  background: transparent;
+}
+
+.theme-graphite .theme-sun::after {
+  position: absolute;
+  inset: 11%;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: inherit;
+  content: "";
+}
+
+.theme-graphite .theme-moon {
+  bottom: -22vw;
+  left: -18vw;
+  display: block;
+  width: 48vw;
+  height: 48vw;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: transparent;
+}
+
+.theme-graphite .theme-particles span {
+  top: var(--p-y);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.62);
+  animation-name: dust-drift;
+  animation-timing-function: ease-in-out;
+}
+
+/* Herbst */
+
+.theme-autumn {
+  --scene-base: #1b140e;
+  --scene-sky: linear-gradient(172deg, #3a2a1d 0%, #241a12 52%, #16100b 100%);
+  --ridge-1: #382719;
+  --ridge-2: #4a3422;
+  --ridge-3: #5b422c;
+  --scene-sun: #eab277;
+  --leaf-a: #d08c55;
+  --leaf-b: #eab277;
+  --leaf-c: #b27342;
+}
+
+.theme-autumn .theme-sun {
+  top: 16%;
+  right: 13%;
+  display: block;
+  width: clamp(90px, 12vw, 160px);
+  height: clamp(90px, 12vw, 160px);
+  background: var(--scene-sun);
+  opacity: 0.42;
+}
+
+.theme-autumn .theme-landscape {
+  display: block;
+}
+
+.theme-autumn .tree-line path {
+  fill: none;
+  stroke: #100b07;
+  stroke-linecap: round;
+  stroke-width: 9;
+}
+
+.theme-autumn .theme-particles span {
+  top: -8%;
+  border-radius: 62% 8% 62% 8%;
+  background: var(--leaf-a);
+  animation-name: leaf-fall;
+}
+
+.theme-autumn .theme-particles span:nth-child(3n) {
+  background: var(--leaf-b);
+}
+
+.theme-autumn .theme-particles span:nth-child(4n) {
+  background: var(--leaf-c);
+}
+
+/* Winter */
+
+.theme-winter {
+  --scene-base: #131e27;
+  --scene-sky: linear-gradient(180deg, #3b4e5e 0%, #263745 54%, #131e27 100%);
+  --ridge-1: #334854;
+  --ridge-2: #3f5868;
+  --ridge-pine: #1c2c38;
+  --ridge-3: #263b48;
+  --scene-sun: #edf5fa;
+  --snow: #f6fafc;
+}
+
+.theme-winter .theme-sun {
+  top: 17%;
+  right: 16%;
+  display: block;
+  width: 104px;
+  height: 104px;
+  background: var(--scene-sun);
+  opacity: 0.46;
+}
+
+.theme-winter .theme-landscape {
+  display: block;
+}
+
+.theme-winter .theme-particles span {
+  top: -6%;
+  border-radius: 50%;
+  background: var(--snow);
+  animation-name: snow-fall;
+}
+
+/* Weihnachten */
+
+.theme-christmas {
+  --scene-base: #102017;
+  --scene-sky: linear-gradient(180deg, #263f2f 0%, #16281d 56%, #0c1710 100%);
+  --ridge-1: #2a4634;
+  --ridge-2: #36583f;
+  --ridge-pine: #183021;
+  --ridge-3: #223b2a;
+  --snow: #f6fafc;
+  --light: #f5d9a0;
+}
+
+.theme-christmas .theme-landscape {
+  display: block;
+}
+
+.theme-christmas .theme-particles span {
+  top: -6%;
+  border-radius: 50%;
+  background: var(--snow);
+  animation-name: snow-fall;
+}
+
+.theme-christmas .theme-lights {
+  display: block;
+}
+
+.theme-christmas .theme-lights span {
+  position: absolute;
+  top: 0;
+  left: var(--l-x);
+  width: 1px;
+  height: var(--l-drop);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.015));
+}
+
+.theme-christmas .theme-lights span::after {
+  position: absolute;
+  bottom: -3px;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--light);
+  content: "";
+  animation: light-breathe 4.8s ease-in-out var(--l-delay) infinite;
+}
+
+.theme-christmas .theme-lights span:nth-child(3n)::after {
+  width: 5px;
+  height: 5px;
+  background: #cf9d9d;
+}
+
+.theme-christmas .theme-lights span:nth-child(3n + 1)::after {
+  background: #e9e2d4;
+}
+
+/* Frühling */
+
+.theme-spring {
+  --scene-base: #1b2417;
+  --scene-sky: linear-gradient(172deg, #3d4a36 0%, #29351f 55%, #161e11 100%);
+  --ridge-1: #34452e;
+  --ridge-2: #415638;
+  --ridge-3: #4d6542;
+  --scene-sun: #f5eddc;
+  --petal-a: #f4e4d7;
+  --petal-b: #eccfc9;
+  --petal-c: #faf3e8;
+}
+
+.theme-spring .theme-sun {
+  top: 14%;
+  right: 20%;
+  display: block;
+  width: clamp(76px, 9vw, 118px);
+  height: clamp(76px, 9vw, 118px);
+  background: var(--scene-sun);
+  opacity: 0.4;
+}
+
+.theme-spring .theme-landscape {
+  display: block;
+}
+
+.theme-spring .theme-particles span {
+  top: -8%;
+  border-radius: 70% 20% 70% 20%;
+  background: var(--petal-a);
+  animation-name: petal-fall;
+}
+
+.theme-spring .theme-particles span:nth-child(3n) {
+  background: var(--petal-b);
+}
+
+.theme-spring .theme-particles span:nth-child(5n) {
+  background: var(--petal-c);
+}
+
+/* Sommer */
+
+.theme-summer {
+  --scene-base: #1c1710;
+  --scene-sky: linear-gradient(180deg, #463a29 0%, #2d2318 56%, #1a150e 100%);
+  --ridge-1: #483a29;
+  --ridge-2: #584732;
+  --ridge-3: #3a2e1f;
+  --scene-sun: #f4d69f;
+  --seed: #efdfbc;
+}
+
+.theme-summer .theme-sun {
+  top: 12%;
+  right: 10%;
+  display: block;
+  width: clamp(110px, 15vw, 190px);
+  height: clamp(110px, 15vw, 190px);
+  background: var(--scene-sun);
+  opacity: 0.44;
+}
+
+.theme-summer .theme-landscape {
+  display: block;
+}
+
+.theme-summer .theme-particles span {
+  top: var(--p-y);
+  border-radius: 50%;
+  background: var(--seed);
+  animation-name: pollen-float;
+  animation-timing-function: ease-in-out;
+}
+
+/* Mitternacht */
+
+.theme-midnight {
+  --scene-base: #0b0e16;
+  --scene-sky: linear-gradient(180deg, #18203a 0%, #0f1527 55%, #090b12 100%);
+  --ridge-1: #192036;
+  --ridge-2: #202a42;
+  --ridge-3: #121724;
+  --star: #f2f5fa;
+}
+
+.theme-midnight .theme-moon {
+  top: 13%;
+  right: 18%;
+  display: block;
+  width: clamp(56px, 6vw, 82px);
+  height: clamp(56px, 6vw, 82px);
+  background: radial-gradient(circle at 34% 32%, #f5f2e6, #d6d3c6 58%, #aeaca2 100%);
+  opacity: 0.78;
+}
+
+.theme-midnight .theme-landscape {
+  display: block;
+}
+
+.theme-midnight .theme-particles span {
+  top: var(--p-y);
+  border-radius: 50%;
+  background: var(--star);
+  animation-name: star-twinkle;
+  animation-timing-function: ease-in-out;
+}
+
+/* Regen */
+
+.theme-rain {
+  --scene-base: #0e1217;
+  --scene-sky: linear-gradient(180deg, #222b36 0%, #141a21 55%, #0d1116 100%);
+  --ridge-1: #1a222d;
+  --ridge-2: #131a22;
+  --ridge-3: #0d1116;
+  --rain: #d3dee8;
+}
+
+.theme-rain .theme-grid {
+  display: block;
+  background-image: repeating-linear-gradient(
+    102deg,
+    transparent 0 74px,
+    rgba(255, 255, 255, 0.025) 74px 75px
+  );
+  opacity: 0.7;
+}
+
+.theme-rain .theme-landscape {
+  display: block;
+}
+
+.theme-rain .theme-particles span {
+  top: -10%;
+  width: 1px;
+  height: calc(var(--p-size) * 6);
+  border-radius: 1px;
+  background: linear-gradient(180deg, transparent, var(--rain));
+  animation-name: rain-fall;
+}
+
+/* Preset-Auswahl */
+
+.appearance-heading {
+  align-items: flex-start;
+}
+
+.appearance-current {
+  display: inline-flex;
+  height: 28px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-soft);
+  font-size: 9.5px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.appearance-current-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fafafa;
+}
+
+.preset-group + .preset-group {
+  margin-top: 20px;
+}
+
+.preset-group-title {
+  margin: 0 2px 9px;
+  color: var(--text-muted);
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.preset-grid-auto {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.preset-card.preset-card-auto {
+  flex-direction: row;
+  align-items: stretch;
+  gap: 12px;
+  padding: 9px;
+}
+
+.preset-card.preset-card-auto .preset-swatch {
+  width: 176px;
+  height: 78px;
+  flex: 0 0 176px;
+}
+
+.preset-card.preset-card-auto .preset-text {
+  justify-content: center;
+  padding: 0 8px 0 2px;
+}
+
+.preset-card.preset-card-auto .preset-text strong {
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .preset-card.preset-card-auto {
+    flex-direction: column;
+  }
+
+  .preset-card.preset-card-auto .preset-swatch {
+    width: 100%;
+    height: 84px;
+    flex-basis: auto;
+  }
+
+  .preset-card.preset-card-auto .preset-text {
+    padding: 0 4px 4px;
+  }
+}
+
+.preset-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.025);
+  text-align: left;
+  transition:
+    transform 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.preset-card:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.045);
+  transform: translateY(-3px);
+}
+
+.preset-card:active:not(:disabled) {
+  transform: translateY(-1px) scale(0.995);
+}
+
+.preset-card.is-active {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.055);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 18px 40px rgba(0, 0, 0, 0.24);
+}
+
+.preset-swatch {
+  position: relative;
+  display: block;
+  height: 92px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #151518;
+  isolation: isolate;
+}
+
+.preset-swatch .theme-scene {
+  animation: none;
+}
+
+.preset-swatch .theme-shade {
+  background: linear-gradient(180deg, transparent 34%, rgba(0, 0, 0, 0.34));
+}
+
+.preset-swatch .theme-particles span {
+  --p-size: 2px;
+}
+
+.preset-swatch .theme-particles {
+  opacity: 0.85;
+}
+
+.preset-icon {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  background: rgba(9, 9, 11, 0.52);
+  color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+}
+
+.preset-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fafafa;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  color: #111113;
+}
+
+.preset-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 8, 10, 0.42);
+  color: #fff;
+  font-size: 20px;
+  letter-spacing: 0.12em;
+}
+
+.preset-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 4px 4px;
+  line-height: 1.35;
+}
+
+.preset-text strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.preset-text small {
+  color: var(--text-muted);
+  font-size: 9.5px;
+}
+
+.preset-hint {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+/* Szenen-Animationen */
+
+@keyframes scene-reveal {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes leaf-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+  }
+  8%,
+  86% {
+    opacity: var(--p-opacity);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--p-drift), 108vh, 0) rotate(var(--p-spin));
+  }
+}
+
+@keyframes snow-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0);
+  }
+  10%,
+  90% {
+    opacity: var(--p-opacity);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--p-drift), 108vh, 0);
+  }
+}
+
+@keyframes petal-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  12% {
+    opacity: var(--p-opacity);
+  }
+  35% {
+    transform: translate3d(calc(var(--p-drift) * 0.45), 28vh, 0) rotate(140deg);
+  }
+  65% {
+    transform: translate3d(calc(var(--p-drift) * -0.25), 62vh, 0) rotate(-80deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--p-drift), 108vh, 0) rotate(var(--p-spin));
+  }
+}
+
+@keyframes pollen-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8vh, 0);
+  }
+  20%,
+  80% {
+    opacity: var(--p-opacity);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--p-drift), -48vh, 0);
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: var(--p-opacity);
+    transform: scale(1);
+  }
+  50% {
+    opacity: calc(var(--p-opacity) * 0.3);
+    transform: scale(0.72);
+  }
+}
+
+@keyframes dust-drift {
+  0%,
+  100% {
+    opacity: var(--p-opacity);
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: calc(var(--p-opacity) * 0.35);
+    transform: translate3d(var(--p-drift), -14px, 0);
+  }
+}
+
+@keyframes rain-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -18vh, 0);
+  }
+  12%,
+  88% {
+    opacity: var(--p-opacity);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--p-drift), 112vh, 0);
+  }
+}
+
+@keyframes light-breathe {
+  0%,
+  100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@media (max-width: 820px) {
+  .preset-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .theme-landscape {
+    height: 48%;
+  }
+}
+
+@media (max-width: 560px) {
+  .preset-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .preset-swatch {
+    height: 108px;
+  }
+
+  .appearance-current {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-particles {
+    display: none;
+  }
+
+  .theme-lights span::after {
+    animation: none;
+    opacity: 0.75;
+  }
+}

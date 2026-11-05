@@ -7,15 +7,16 @@ import {
   Eye,
   EyeOff,
   KeyRound,
+  LayoutGrid,
   ShieldCheck,
-  Sparkles,
   X,
   XCircle
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { errorMessage } from "../lib/api";
+import { ThemeScene } from "../components/layout/ThemeScene";
 
-/** Ruhige, zentrierte Anmeldung im Stil der Novro/Umbrel-Referenz. */
+/** Ruhige, zentrierte Anmeldung auf dem Graphit-Raster. */
 export function LoginPage() {
   const { user, loading, login, verifyTwoFactor } = useAuth();
   const navigate = useNavigate();
@@ -63,13 +64,12 @@ export function LoginPage() {
 
   return (
     <div className="auth-page">
-      <div className="auth-orb auth-orb-one" />
-      <div className="auth-orb auth-orb-two" />
+      <ThemeScene theme="graphite" className="auth-scene" />
       <main className="auth-shell">
         <header className="auth-brand">
           <img src="/logo-wordmark-transparent.png" alt="BACKTURN Entertainment" />
           <span className="auth-brand-badge">
-            <Sparkles size={12} /> Team Intranet
+            <LayoutGrid size={12} /> Graphit · Team Intranet
           </span>
         </header>
 

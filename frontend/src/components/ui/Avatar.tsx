@@ -10,12 +10,12 @@ interface AvatarProps {
 }
 
 const gradients = [
-  ["#8b5cf6", "#06b6d4"],
-  ["#22c55e", "#84cc16"],
-  ["#f97316", "#ef4444"],
-  ["#3b82f6", "#8b5cf6"],
-  ["#ec4899", "#f97316"],
-  ["#14b8a6", "#22c55e"]
+  ["#3f3f46", "#a1a1aa"],
+  ["#52525b", "#d4d4d8"],
+  ["#27272a", "#71717a"],
+  ["#71717a", "#e4e4e7"],
+  ["#44444b", "#c4c4c9"],
+  ["#18181b", "#8b8b93"]
 ];
 
 function gradientFor(name: string): [string, string] {

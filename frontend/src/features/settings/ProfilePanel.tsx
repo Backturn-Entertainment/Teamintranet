@@ -79,7 +79,7 @@ export function ProfilePanel() {
           </div>
           <strong>{user.displayName}</strong>
           <span>@{user.username}</span>
-          <Badge tone="violet">{user.roleName}</Badge>
+          <Badge tone="accent">{user.roleName}</Badge>
           <small>{uploading ? "Bild wird hochgeladen…" : "JPG, PNG, WEBP oder GIF · max. 5 MB"}</small>
         </div>
 

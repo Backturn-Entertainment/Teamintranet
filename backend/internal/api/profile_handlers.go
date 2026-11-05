@@ -15,10 +15,12 @@ import (
 
 var backgroundFilePattern = regexp.MustCompile(`^/uploads/backgrounds/[A-Za-z0-9_-]+\.(jpg|png|webp|gif)$`)
 
-// backgroundPresets werden im Frontend als fertige Farbverläufe angeboten.
+// backgroundPresets werden im Frontend als animierte Szenen angeboten.
+// Die alten Werte bleiben gültig, damit bestehende Profile weiter funktionieren.
 var backgroundPresets = map[string]bool{
-	"aurora": true, "midnight": true, "ember": true,
-	"forest": true, "nebula": true, "graphite": true,
+	"graphite": true, "autumn": true, "winter": true, "christmas": true,
+	"spring": true, "summer": true, "midnight": true, "rain": true,
+	"auto": true, "aurora": true, "forest": true, "ember": true, "nebula": true,
 }
 
 // handleUpdateProfile speichert Anzeigename, E-Mail und Hintergrund.

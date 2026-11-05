@@ -1,7 +1,7 @@
 CREATE TABLE IF NOT EXISTS roles (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE,
-    color TEXT NOT NULL DEFAULT '#6366f1',
+    color TEXT NOT NULL DEFAULT '#71717a',
     level INTEGER NOT NULL DEFAULT 10,
     permissions TEXT NOT NULL DEFAULT '[]',
     is_system INTEGER NOT NULL DEFAULT 0,
@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS users (
     password_hash TEXT NOT NULL,
     role_id INTEGER NOT NULL REFERENCES roles(id),
     avatar TEXT NOT NULL DEFAULT '',
-    background TEXT NOT NULL DEFAULT 'aurora',
+    background TEXT NOT NULL DEFAULT 'graphite',
     totp_secret TEXT NOT NULL DEFAULT '',
     totp_enabled INTEGER NOT NULL DEFAULT 0,
     is_active INTEGER NOT NULL DEFAULT 1,
