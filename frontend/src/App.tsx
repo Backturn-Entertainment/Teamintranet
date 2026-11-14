@@ -13,7 +13,7 @@ import { SettingsPage } from "./pages/SettingsPage";
 function SessionSplash() {
   return (
     <div className="session-splash">
-      <img src="/logo-wordmark-transparent.png" alt="BACKTURN Entertainment" />
+      <img src="./Logo/logo-wordmark-transparent.png" alt="BACKTURN Entertainment" />
       <Spinner label="Session wird geprüft" />
     </div>
   );

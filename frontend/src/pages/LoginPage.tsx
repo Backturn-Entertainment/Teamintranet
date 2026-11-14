@@ -67,7 +67,7 @@ export function LoginPage() {
       <ThemeScene theme="graphite" className="auth-scene" />
       <main className="auth-shell">
         <header className="auth-brand">
-          <img src="/logo-wordmark-transparent.png" alt="BACKTURN Entertainment" />
+          <img src="./Logo/logo-wordmark-transparent.png" alt="BACKTURN Entertainment" />
           <span className="auth-brand-badge">
             <LayoutGrid size={12} /> Graphit · Team Intranet
           </span>

@@ -26,7 +26,7 @@ export function Sidebar({ open, onClose, onLogout }: SidebarProps) {
       <aside className={`sidebar ${open ? "is-open" : ""}`}>
         <div className="sidebar-brand">
           <NavLink to="/" className="brand-link" onClick={onClose} viewTransition>
-            <img src="/logo-wordmark-transparent.png" alt="BACKTURN Entertainment" />
+            <img src="./Logo/logo-wordmark-transparent.png" alt="BACKTURN Entertainment" />
             <span className="brand-badge">
               <Sparkles size={12} /> Intranet
             </span>
