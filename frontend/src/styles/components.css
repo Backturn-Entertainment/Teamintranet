@@ -126,6 +126,7 @@
   border-width: 2px;
 }
 
+/* Icon-Button */
 .icon-button {
   display: inline-grid;
   width: 34px;
@@ -171,6 +172,7 @@
   color: #b9f2b2;
 }
 
+/* Text Button */
 .text-button {
   display: inline-flex;
   align-items: center;
@@ -186,6 +188,16 @@
 
 .text-button:hover {
   color: #f4f4f5;
+}
+
+/* Bg-Music Button*/
+.bg-music-Btn {
+  margin-top: 1.0%;
+  margin-left: 90%;
+  width: 50px;
+  height: 12.5px;
+  border-radius: 999px;
+  background-color:#27272a;
 }
 
 .filter-chip {

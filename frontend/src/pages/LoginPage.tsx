@@ -184,6 +184,7 @@ export function LoginPage() {
           <p>© {new Date().getFullYear()} BACKTURN Entertainment</p>
         </footer>
       </main>
+      <BackgroundMusic />
     </div>
   );
 }
@@ -206,4 +207,15 @@ function AuthNotification({ message, onClose }: { message: string; onClose: () =
       </button>
     </div>
   );
+}
+
+function BackgroundMusic(){
+  const BackgroundMusic = async (event: FormEvent) => {
+    event.preventDefault();
+  }
+  return (
+    <div className="bg-music-Btn">
+      <p>Default</p>
+    </div>
+  )
 }
