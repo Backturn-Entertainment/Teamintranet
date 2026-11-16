@@ -210,12 +210,11 @@ function AuthNotification({ message, onClose }: { message: string; onClose: () =
 }
 
 function BackgroundMusic(){
-  const BackgroundMusic = async (event: FormEvent) => {
-    event.preventDefault();
-  }
   return (
-    <div className="bg-music-Btn">
-      <p>Default</p>
+    <div className="BackgroundMusic">
+      <button className="bg-music-Btn">
+        <p> ► Background-Music </p>
+      </button>
     </div>
   )
 }
