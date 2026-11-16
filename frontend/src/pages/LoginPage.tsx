@@ -209,12 +209,12 @@ function AuthNotification({ message, onClose }: { message: string; onClose: () =
   );
 }
 
-function BackgroundMusic(){
+function BackgroundMusic() {
   return (
     <div className="BackgroundMusic">
-      <button className="bg-music-Btn">
-        <p> ► Background-Music </p>
+      <button type="button" className="bg-music-Btn" aria-label="Background-Music">
+        <p>► Background-Music</p>
       </button>
     </div>
-  )
+  );
 }
