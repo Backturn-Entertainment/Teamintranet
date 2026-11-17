@@ -210,10 +210,20 @@ function AuthNotification({ message, onClose }: { message: string; onClose: () =
 }
 
 function BackgroundMusic() {
+  const [isOn, setIsOn] = useState(false);
+
   return (
     <div className="BackgroundMusic">
-      <button type="button" className="bg-music-Btn" aria-label="Background-Music">
-        <p>► Background-Music</p>
+      <button
+        type="button"
+        className="bg-music-Btn"
+        aria-label="Background-Music"
+        onClick={(event) => {
+          setIsOn((current) => !current);
+          event.currentTarget.classList.toggle("bg-music-Btn-onclick");
+        }}
+      >
+        {isOn ? <p>v Background-Music</p> : <p>► Background-Music</p>}
       </button>
     </div>
   );

@@ -206,19 +206,24 @@
   border-radius: 999px;
   border-color: rgba(255, 255, 255, 0.17);
   font-size: 11px;
-  
-  text-align: relative;
+  background-color: #27272a;
+  color: #e4e4e7;
+  text-align: center;
   cursor: pointer;
+  position: relative;
 }
 
-.bg-music-Btn:hover {
+.bg-music-Btn-onclick {
   text-align: top;
-  height: 75px;
+  height: 100px;
   border-radius: 12.5px;
-  margin-top: 15%;
-  padding-bottom: 35px;
-  background-color: rgba(255, 255, 255, 0.17);
+  margin-top: 17.5%;
+  padding-bottom: 50px;
+  border-color: rgba(255, 255, 255, 0.17);
   transition: all 0.1s var(--ease);
+  background-color: #27272a;
+  color: #f4f4f5;
+  position: relative;
 }
 
 .filter-chip {
