@@ -199,7 +199,7 @@
   width: 250px;
 }
 
-.bg-music-Btn {
+.BackgroundMusic-Btn{
   padding-left: 2%;
   width: 137.5px;
   height: 37.5px;
@@ -211,6 +211,7 @@
   text-align: center;
   cursor: pointer;
   position: relative;
+  transition: all 0.1s var(--ease);
 }
 
 .bg-music-Btn-onclick {

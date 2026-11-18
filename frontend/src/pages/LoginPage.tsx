@@ -215,15 +215,22 @@ function BackgroundMusic() {
   return (
     <div className="BackgroundMusic">
       <button
-        type="button"
-        className="bg-music-Btn"
-        aria-label="Background-Music"
-        onClick={(event) => {
-          setIsOn((current) => !current);
-          event.currentTarget.classList.toggle("bg-music-Btn-onclick");
-        }}
-      >
-        {isOn ? <p>v Background-Music</p> : <p>► Background-Music</p>}
+          type="button"
+          className="BackgroundMusic-Btn"
+          aria-label="Background-Music"
+          onClick={(event) => {
+            setIsOn((current) => !current);
+            event.currentTarget.classList.toggle("bg-music-Btn-onclick");
+          }}
+        >
+          {isOn ? (
+            <>
+              <p>v Background-Music</p>
+              <audio controls loop src="./public/Music/Theme1.mp3">Theme</audio>
+            </>
+          ) : (
+            <p>► Background-Music</p>
+          )}
       </button>
     </div>
   );
