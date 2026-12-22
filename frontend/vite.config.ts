@@ -6,6 +6,7 @@ const apiTarget = process.env.VITE_API_TARGET ?? "http://localhost:8080";
 
 export default defineConfig({
   plugins: [react()],
+  base: "/Teamintranet",
   server: {
     port: 5173,
     proxy: {

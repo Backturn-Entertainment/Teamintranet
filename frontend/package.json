@@ -1,5 +1,6 @@
 {
   "name": "backturn-intranet",
+  "homepage": "https://Backturn-Entertainment.github.io/Teamintranet", 
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -7,7 +8,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b --pretty false",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "predeploy": "bun run build",
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "framer-motion": "^14.9.0",
