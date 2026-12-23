@@ -1,6 +1,6 @@
 {
   "name": "backturn-intranet",
-  "homepage": "https://Backturn-Entertainment.github.io/Teamintranet/", 
+  "homepage": "https://Backturn-Entertainment.github.io/Teamintranet",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -24,6 +24,7 @@
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.1",
     "@vitejs/plugin-react": "^5.0.4",
+    "gh-pages": "^6.3.0",
     "typescript": "^5.9.3",
     "vite": "^7.1.9"
   }
